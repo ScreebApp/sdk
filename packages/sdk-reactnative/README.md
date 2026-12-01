@@ -69,6 +69,15 @@ setIdentity("<user-id>", {
 });
 ```
 
+In-page surveys and embedded messages show in a slot inside your layout. Target it in Screeb with `#screeb-embed-<name>`:
+
+```tsx
+import { ScreebEmbedView } from '@screeb/react-native';
+
+// Full width, and as tall as the widget (0 when nothing shows).
+<ScreebEmbedView name="home" />
+```
+
 For working examples, see:
 - [React Native CLI example](https://github.com/ScreebApp/sdk/tree/master/examples/example-reactnative)
 - [Expo example](https://github.com/ScreebApp/sdk/tree/master/examples/example-expo)

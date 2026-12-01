@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   DeviceEventEmitter,
   NativeEventEmitter,
@@ -7,6 +8,7 @@ import {
   type ViewProps,
 } from 'react-native';
 import ScreebReactNative from './NativeScreebReactNative';
+import NativeScreebEmbedView from './ScreebEmbedViewNativeComponent';
 
 type ScreebEvent = {
   hookId?: string;
@@ -37,6 +39,10 @@ type InitOptions = {
 export type ScreebPrivacyViewProps = ViewProps;
 export type ScreebIdProps = ViewProps & {
   id: string;
+};
+export type ScreebEmbedViewProps = ViewProps & {
+  /** Slot name: letters, digits, `-` and `_`. Target it in Screeb with `#screeb-embed-<name>`. */
+  name: string;
 };
 
 // initSdk
@@ -252,6 +258,22 @@ export function ScreebId({ id, ...props }: ScreebIdProps) {
       accessibilityLabel={marker}
       collapsable={false}
       nativeID={marker}
+    />
+  );
+}
+
+/**
+ * A slot where Screeb shows in-page surveys and embedded messages, inside your layout.
+ * It takes the width its parent gives it and the height of the widget, 0 when nothing shows.
+ */
+export function ScreebEmbedView({ style, ...props }: ScreebEmbedViewProps) {
+  const [height, setHeight] = useState(0);
+
+  return (
+    <NativeScreebEmbedView
+      {...props}
+      style={[{ height }, style]}
+      onHeightChange={(event) => setHeight(event.nativeEvent.height)}
     />
   );
 }
