@@ -8,6 +8,24 @@ import { isSSR } from "./utils";
 
 export const CONSTANTS = { version: "0.0.0-dev" };
 
+const COMMANDS = [
+  "debug",
+  "eventTrack",
+  "identity",
+  "identityGet",
+  "identityGroupAssign",
+  "identityGroupUnassign",
+  "identityProperties",
+  "identityReset",
+  "messageClose",
+  "messageStart",
+  "sessionReplayStart",
+  "sessionReplayStop",
+  "surveyClose",
+  "surveyStart",
+  "targetingDebug",
+] as const;
+
 let isInitialized = false;
 
 export const ScreebProvider: React.FC<
@@ -82,66 +100,6 @@ export const ScreebProvider: React.FC<
     }
   }, [isLoaded.current, isInitialized]);
 
-  const debug = React.useCallback(
-    async () => await ensureScreeb("debug", () => Screeb.debug()),
-    [],
-  );
-
-  const eventTrack = React.useCallback(
-    async (eventName: string, eventProperties?: Screeb.PropertyRecord) =>
-      await ensureScreeb("eventTrack", () =>
-        Screeb.eventTrack(eventName, eventProperties),
-      ),
-    [],
-  );
-
-  const identity = React.useCallback(
-    async (userId: string, userProperties?: Screeb.PropertyRecord) =>
-      await ensureScreeb("identity", () =>
-        Screeb.identity(userId, userProperties),
-      ),
-    [],
-  );
-
-  const identityGet = React.useCallback(
-    async () => await ensureScreeb("identityGet", () => Screeb.identityGet()),
-    [],
-  );
-
-  const identityGroupAssign = React.useCallback(
-    async (
-      groupName: string,
-      groupType?: string,
-      groupProperties?: Screeb.PropertyRecord,
-    ) =>
-      await ensureScreeb("identityGroupAssign", () =>
-        Screeb.identityGroupAssign(groupName, groupType, groupProperties),
-      ),
-    [],
-  );
-
-  const identityGroupUnassign = React.useCallback(
-    async (groupName: string, groupType?: string) =>
-      await ensureScreeb("identityGroupUnassign", () =>
-        Screeb.identityGroupUnassign(groupName, groupType),
-      ),
-    [],
-  );
-
-  const identityProperties = React.useCallback(
-    async (userProperties: Screeb.PropertyRecord) =>
-      await ensureScreeb("identityProperties", () =>
-        Screeb.identityProperties(userProperties),
-      ),
-    [],
-  );
-
-  const identityReset = React.useCallback(
-    async () =>
-      await ensureScreeb("identityReset", () => Screeb.identityReset()),
-    [],
-  );
-
   const init = React.useCallback(
     async (
       websiteId: string,
@@ -212,78 +170,18 @@ export const ScreebProvider: React.FC<
     [isLoaded.current, autoInit],
   );
 
-  const surveyClose = React.useCallback(
-    async () => await ensureScreeb("surveyClose", () => Screeb.surveyClose()),
-    [],
-  );
-
-  const surveyStart = React.useCallback(
-    async (
-      surveyId: string,
-      distributionId?: string,
-      allowMultipleResponses?: boolean,
-      hiddenFields?: Screeb.PropertyRecord,
-      hooks?: Screeb.HooksSurveyStart,
-      language?: string,
-      selectors?: string | string[],
-    ) =>
-      await ensureScreeb("surveyStart", () =>
-        Screeb.surveyStart(
-          surveyId,
-          distributionId,
-          allowMultipleResponses,
-          hiddenFields,
-          hooks,
-          language,
-          selectors,
-        ),
-      ),
-    [],
-  );
-
-  const messageClose = React.useCallback(
-    async () => await ensureScreeb("messageClose", () => Screeb.messageClose()),
-    [],
-  );
-
-  const messageStart = React.useCallback(
-    async (
-      messageId: string,
-      allowMultipleResponses = true,
-      hiddenFields?: Screeb.PropertyRecord,
-      hooks?: Screeb.HooksMessageStart,
-      language?: string,
-    ) =>
-      await ensureScreeb("messageStart", () =>
-        Screeb.messageStart(
-          messageId,
-          allowMultipleResponses,
-          hiddenFields,
-          hooks,
-          language,
-        ),
-      ),
-    [],
-  );
-
-  const sessionReplayStop = React.useCallback(
-    async () =>
-      await ensureScreeb("sessionReplayStop", () => Screeb.sessionReplayStop()),
-    [],
-  );
-
-  const sessionReplayStart = React.useCallback(
-    async () =>
-      await ensureScreeb("sessionReplayStart", () =>
-        Screeb.sessionReplayStart(),
-      ),
-    [],
-  );
-
-  const targetingDebug = React.useCallback(
-    async () =>
-      await ensureScreeb("targetingDebug", () => Screeb.targetingDebug()),
-    [],
+  const commands = React.useMemo(
+    () =>
+      Object.fromEntries(
+        COMMANDS.map((name) => [
+          name,
+          (...args: unknown[]) =>
+            ensureScreeb(name, () =>
+              (Screeb[name] as (...args: unknown[]) => unknown)(...args),
+            ),
+        ]),
+      ) as Pick<ScreebContextValues, (typeof COMMANDS)[number]>,
+    [ensureScreeb],
   );
 
   React.useEffect(() => {
@@ -311,44 +209,11 @@ export const ScreebProvider: React.FC<
       ScreebMaskText: Screeb.ScreebMaskText,
       ScreebNoCapture: Screeb.ScreebNoCapture,
       close,
-      debug,
-      eventTrack,
-      identity,
-      identityGet,
-      identityGroupAssign,
-      identityGroupUnassign,
-      identityProperties,
-      identityReset,
       init,
       load,
-      messageClose,
-      messageStart,
-      sessionReplayStart,
-      sessionReplayStop,
-      surveyClose,
-      surveyStart,
-      targetingDebug,
+      ...commands,
     }),
-    [
-      close,
-      debug,
-      eventTrack,
-      identity,
-      identityGet,
-      identityGroupAssign,
-      identityGroupUnassign,
-      identityProperties,
-      identityReset,
-      init,
-      load,
-      surveyClose,
-      surveyStart,
-      messageClose,
-      messageStart,
-      sessionReplayStop,
-      sessionReplayStart,
-      targetingDebug,
-    ],
+    [close, commands, init, load],
   );
 
   if (!isSSR && shouldLoad) {

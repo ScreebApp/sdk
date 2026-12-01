@@ -4,6 +4,24 @@ import CONSTANTS from "./constants";
 import * as logger from "./logger";
 import { ScreebClient, ScreebConfig } from "./types";
 
+const COMMANDS = [
+  "debug",
+  "eventTrack",
+  "identity",
+  "identityGet",
+  "identityGroupAssign",
+  "identityGroupUnassign",
+  "identityProperties",
+  "identityReset",
+  "messageClose",
+  "messageStart",
+  "sessionReplayStart",
+  "sessionReplayStop",
+  "surveyClose",
+  "surveyStart",
+  "targetingDebug",
+] as const;
+
 export const createScreebClient = (config: ScreebConfig): ScreebClient => {
   let isInitialized = false;
 
@@ -96,76 +114,16 @@ export const createScreebClient = (config: ScreebConfig): ScreebClient => {
     ScreebMaskText: Screeb.ScreebMaskText,
     ScreebNoCapture: Screeb.ScreebNoCapture,
     close,
-    debug: async () => ensureScreeb("debug", () => Screeb.debug()),
-    eventTrack: async (eventName, eventProperties) =>
-      ensureScreeb("eventTrack", () =>
-        Screeb.eventTrack(eventName, eventProperties),
-      ),
-    identity: async (userId, userProperties) =>
-      ensureScreeb("identity", () => Screeb.identity(userId, userProperties)),
-    identityGet: async () =>
-      ensureScreeb("identityGet", () => Screeb.identityGet()),
-    identityGroupAssign: async (groupName, groupType, groupProperties) =>
-      ensureScreeb("identityGroupAssign", () =>
-        Screeb.identityGroupAssign(groupName, groupType, groupProperties),
-      ),
-    identityGroupUnassign: async (groupName, groupType) =>
-      ensureScreeb("identityGroupUnassign", () =>
-        Screeb.identityGroupUnassign(groupName, groupType),
-      ),
-    identityProperties: async (userProperties) =>
-      ensureScreeb("identityProperties", () =>
-        Screeb.identityProperties(userProperties),
-      ),
-    identityReset: async () =>
-      ensureScreeb("identityReset", () => Screeb.identityReset()),
     init,
     load,
-    messageClose: async () =>
-      ensureScreeb("messageClose", () => Screeb.messageClose()),
-    messageStart: async (
-      messageId,
-      allowMultipleResponses,
-      hiddenFields,
-      hooks,
-      language,
-    ) =>
-      ensureScreeb("messageStart", () =>
-        Screeb.messageStart(
-          messageId,
-          allowMultipleResponses,
-          hiddenFields,
-          hooks,
-          language,
-        ),
-      ),
-    sessionReplayStart: async () =>
-      ensureScreeb("sessionReplayStart", () => Screeb.sessionReplayStart()),
-    sessionReplayStop: async () =>
-      ensureScreeb("sessionReplayStop", () => Screeb.sessionReplayStop()),
-    surveyClose: async () =>
-      ensureScreeb("surveyClose", () => Screeb.surveyClose()),
-    surveyStart: async (
-      surveyId,
-      distributionId,
-      allowMultipleResponses,
-      hiddenFields,
-      hooks,
-      language,
-      selectors,
-    ) =>
-      ensureScreeb("surveyStart", () =>
-        Screeb.surveyStart(
-          surveyId,
-          distributionId,
-          allowMultipleResponses,
-          hiddenFields,
-          hooks,
-          language,
-          selectors,
-        ),
-      ),
-    targetingDebug: async () =>
-      ensureScreeb("targetingDebug", () => Screeb.targetingDebug()),
+    ...(Object.fromEntries(
+      COMMANDS.map((name) => [
+        name,
+        (...args: unknown[]) =>
+          ensureScreeb(name, () =>
+            (Screeb[name] as (...args: unknown[]) => unknown)(...args),
+          ),
+      ]),
+    ) as Pick<ScreebClient, (typeof COMMANDS)[number]>),
   };
 };

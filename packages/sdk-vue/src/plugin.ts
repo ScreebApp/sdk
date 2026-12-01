@@ -5,30 +5,33 @@ import CONSTANTS from "./constants";
 import * as logger from "./logger";
 import {
   CloseFunction,
-  DebugFunction,
-  EventTrackFunction,
-  IdentityFunction,
-  IdentityGetFunction,
-  IdentityGroupAssignFunction,
-  IdentityGroupUnassignFunction,
-  IdentityPropertiesFunction,
-  IdentityResetFunction,
   InitFunction,
   LoadFunction,
-  MessageCloseFunction,
-  MessageStartFunction,
   ScreebConfig,
   ScreebContextValues,
-  SessionReplayStartFunction,
-  SessionReplayStopFunction,
-  SurveyCloseFunction,
-  SurveyStartFunction,
-  TargetingDebugFunction,
 } from "./types";
 import { isSSR } from "./utils";
 
 export const SCREEB_PLUGIN_KEY: InjectionKey<ScreebContextValues> =
   Symbol("screeb");
+
+const COMMANDS = [
+  "debug",
+  "eventTrack",
+  "identity",
+  "identityGet",
+  "identityGroupAssign",
+  "identityGroupUnassign",
+  "identityProperties",
+  "identityReset",
+  "messageClose",
+  "messageStart",
+  "sessionReplayStart",
+  "sessionReplayStop",
+  "surveyClose",
+  "surveyStart",
+  "targetingDebug",
+] as const;
 
 let isInitialized = false;
 
@@ -66,55 +69,6 @@ export const ScreebPlugin: Plugin = {
         isInitialized = false;
       }
     };
-
-    const debug: DebugFunction = async () =>
-      await ensureScreeb("debug", () => Screeb.debug());
-
-    const eventTrack: EventTrackFunction = async (
-      eventName: string,
-      eventProperties?: Screeb.PropertyRecord,
-    ) =>
-      await ensureScreeb("eventTrack", () =>
-        Screeb.eventTrack(eventName, eventProperties),
-      );
-
-    const identity: IdentityFunction = async (
-      userId: string,
-      userProperties?: Screeb.PropertyRecord,
-    ) =>
-      await ensureScreeb("identity", () =>
-        Screeb.identity(userId, userProperties),
-      );
-
-    const identityGet: IdentityGetFunction = async () =>
-      await ensureScreeb("identityGet", () => Screeb.identityGet());
-
-    const identityGroupAssign: IdentityGroupAssignFunction = async (
-      groupName: string,
-      groupType?: string,
-      groupProperties?: Screeb.PropertyRecord,
-    ) =>
-      await ensureScreeb("identityGroupAssign", () =>
-        Screeb.identityGroupAssign(groupName, groupType, groupProperties),
-      );
-
-    const identityGroupUnassign: IdentityGroupUnassignFunction = async (
-      groupName: string,
-      groupType?: string,
-    ) =>
-      await ensureScreeb("identityGroupUnassign", () =>
-        Screeb.identityGroupUnassign(groupName, groupType),
-      );
-
-    const identityProperties: IdentityPropertiesFunction = async (
-      userProperties: Screeb.PropertyRecord,
-    ) =>
-      await ensureScreeb("identityProperties", () =>
-        Screeb.identityProperties(userProperties),
-      );
-
-    const identityReset: IdentityResetFunction = async () =>
-      await ensureScreeb("identityReset", () => Screeb.identityReset());
 
     const init: InitFunction = async (
       websiteId: string,
@@ -176,61 +130,6 @@ export const ScreebPlugin: Plugin = {
       }
     };
 
-    const surveyClose: SurveyCloseFunction = async () =>
-      await ensureScreeb("surveyClose", () => Screeb.surveyClose());
-
-    const surveyStart: SurveyStartFunction = async (
-      surveyId: string,
-      distributionId?: string,
-      allowMultipleResponses?: boolean,
-      hiddenFields?: Screeb.PropertyRecord,
-      hooks?: Screeb.HooksSurveyStart,
-      language?: string,
-      selectors?: string | string[],
-    ) =>
-      await ensureScreeb("surveyStart", () =>
-        Screeb.surveyStart(
-          surveyId,
-          distributionId,
-          allowMultipleResponses,
-          hiddenFields,
-          hooks,
-          language,
-          selectors,
-        ),
-      );
-
-    const messageClose: MessageCloseFunction = async () =>
-      await ensureScreeb("messageClose", () => Screeb.messageClose());
-
-    const messageStart: MessageStartFunction = async (
-      messageId: string,
-      allowMultipleResponses = true,
-      hiddenFields?: Screeb.PropertyRecord,
-      hooks?: Screeb.HooksMessageStart,
-      language?: string,
-    ) =>
-      await ensureScreeb("messageStart", () =>
-        Screeb.messageStart(
-          messageId,
-          allowMultipleResponses,
-          hiddenFields,
-          hooks,
-          language,
-        ),
-      );
-
-    const sessionReplayStop: SessionReplayStopFunction = async () =>
-      await ensureScreeb("sessionReplayStop", () => Screeb.sessionReplayStop());
-
-    const sessionReplayStart: SessionReplayStartFunction = async () =>
-      await ensureScreeb("sessionReplayStart", () =>
-        Screeb.sessionReplayStart(),
-      );
-
-    const targetingDebug: TargetingDebugFunction = async () =>
-      await ensureScreeb("targetingDebug", () => Screeb.targetingDebug());
-
     watch(
       () => reactiveConfig.userId,
       (newId, oldId) => {
@@ -249,23 +148,17 @@ export const ScreebPlugin: Plugin = {
       ScreebMaskText: Screeb.ScreebMaskText,
       ScreebNoCapture: Screeb.ScreebNoCapture,
       close,
-      debug,
-      eventTrack,
-      identity,
-      identityGet,
-      identityGroupAssign,
-      identityGroupUnassign,
-      identityProperties,
-      identityReset,
       init,
       load,
-      messageClose,
-      messageStart,
-      sessionReplayStart,
-      sessionReplayStop,
-      surveyClose,
-      surveyStart,
-      targetingDebug,
+      ...(Object.fromEntries(
+        COMMANDS.map((name) => [
+          name,
+          (...args: unknown[]) =>
+            ensureScreeb(name, () =>
+              (Screeb[name] as (...args: unknown[]) => unknown)(...args),
+            ),
+        ]),
+      ) as Pick<ScreebContextValues, (typeof COMMANDS)[number]>),
     };
 
     app.provide(SCREEB_PLUGIN_KEY, context);

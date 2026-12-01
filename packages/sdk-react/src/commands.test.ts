@@ -39,22 +39,33 @@ const lastQueuedArgs = () =>
 
 describe("ScreebProvider commands", () => {
   let screeb: ScreebContextValues;
-
-  beforeAll(async () => {
-    const Consumer = () => {
-      screeb = useScreeb();
-      return null;
-    };
+  const Consumer = () => {
+    screeb = useScreeb();
+    return null;
+  };
+  const root = createRoot(document.createElement("div"));
+  const render = (props: object) =>
     flushSync(() =>
-      createRoot(document.createElement("div")).render(
+      root.render(
         React.createElement(
           ScreebProvider,
-          { autoInit: true, websiteId: "website" },
+          { autoInit: true, websiteId: "website", ...props },
           React.createElement(Consumer),
         ),
       ),
     );
+
+  beforeAll(async () => {
+    render({});
     await null;
+  });
+
+  it("should keep the same commands across renders", () => {
+    const { eventTrack } = screeb;
+
+    render({ "data-render": "again" });
+
+    expect(screeb.eventTrack).toBe(eventTrack);
   });
 
   it.each(COMMANDS)(
