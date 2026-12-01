@@ -9,8 +9,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.screeb.sdk.kmp.Screeb
-import app.screeb.sdk.kmp.ScreebEmbed
 import app.screeb.sdk.kmp.ScreebInitOptions
+import app.screeb.sdk.kmp.compose.ScreebEmbed
 import kotlinx.coroutines.launch
 
 @Composable

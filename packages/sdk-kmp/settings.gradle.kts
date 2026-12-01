@@ -25,3 +25,6 @@ if (providers.gradleProperty("SCREEB_USE_LOCAL_SDK").orElse(providers.environmen
 }
 
 rootProject.name = "sdk-kmp"
+
+include(":sdk-kmp-compose")
+project(":sdk-kmp-compose").projectDir = file("compose")

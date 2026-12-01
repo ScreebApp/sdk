@@ -1,5 +1,12 @@
 # CHANGELOGS
 
+## Unreleased
+
+### New features
+
+- In-page surveys and embedded messages: `ScreebEmbedView(name)` places a native slot in your layout (`#screeb-embed-<name>` in Screeb), as tall as the widget.
+- New `sdk-kmp-compose` artifact with the `ScreebEmbed(name, modifier)` composable for Compose Multiplatform apps. `sdk-kmp` itself does not depend on Compose.
+
 ## v4.4.1 — 2026-09-16
 
 ### 🐛 Bug fixes

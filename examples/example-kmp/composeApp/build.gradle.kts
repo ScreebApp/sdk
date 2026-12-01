@@ -23,7 +23,8 @@ kotlin {
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)
-            implementation("app.screeb.sdk.kmp:screeb-kmp:0.1.0")
+            implementation("app.screeb.sdk.kmp:sdk-kmp:4.4.1")
+            implementation("app.screeb.sdk.kmp:sdk-kmp-compose:4.4.1")
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
         }
         androidMain.dependencies {

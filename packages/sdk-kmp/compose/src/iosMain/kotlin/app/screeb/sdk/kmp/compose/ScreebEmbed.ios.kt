@@ -1,17 +1,18 @@
 @file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 
-package app.screeb.sdk.kmp
+package app.screeb.sdk.kmp.compose
 
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.UIKitView
-import app.screeb.sdk.ios.cinterop.ScreebEmbedView as NativeScreebEmbedView
+import app.screeb.sdk.kmp.ScreebEmbedView
 import kotlinx.cinterop.readValue
 import kotlinx.cinterop.useContents
 import platform.CoreGraphics.CGRectZero
@@ -22,19 +23,19 @@ import platform.UIKit.UIView
 @Composable
 actual fun ScreebEmbed(name: String, modifier: Modifier) {
     var height by remember { mutableStateOf(0.0) }
-    UIKitView(
-        factory = { ScreebEmbedHost(name) { height = it } },
-        modifier = modifier.height(height.dp),
-        update = { if (it.slot.name() != name) it.slot.setName(name) },
-    )
+    key(name) {
+        UIKitView(
+            factory = { ScreebEmbedHost(ScreebEmbedView(name)) { height = it } },
+            modifier = modifier.height(height.dp),
+        )
+    }
 }
 
 /** Holds the native slot and reports its height, which Compose does not read from UIKit. */
 private class ScreebEmbedHost(
-    name: String,
+    private val slot: UIView,
     private val onHeightChange: (Double) -> Unit,
 ) : UIView(frame = CGRectZero.readValue()) {
-    val slot = NativeScreebEmbedView(name = name)
     private var reportedHeight = -1.0
 
     init {

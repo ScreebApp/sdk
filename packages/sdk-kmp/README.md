@@ -40,7 +40,9 @@ Add to your `build.gradle.kts`:
 
 ```kotlin
 commonMain.dependencies {
-    implementation("app.screeb.sdk.kmp:screeb-kmp:0.1.0")
+    implementation("app.screeb.sdk.kmp:sdk-kmp:<version>")
+    // Only for Compose Multiplatform apps: the ScreebEmbed composable.
+    implementation("app.screeb.sdk.kmp:sdk-kmp-compose:<version>")
 }
 ```
 
@@ -106,7 +108,7 @@ view.screebNoCapture()
 view.screebId("checkout_button")
 
 // In-page slot, targeted in Screeb with #screeb-embed-home, as tall as the widget (0 when nothing shows).
-// Compose Multiplatform:
+// Compose Multiplatform (sdk-kmp-compose, app.screeb.sdk.kmp.compose.ScreebEmbed):
 ScreebEmbed("home", Modifier.fillMaxWidth())
 // Native views: a View (Android) or UIView (iOS). Compose's AndroidView follows its height; UIKitView needs an explicit one.
 val slot = ScreebEmbedView(context, "home") // Android

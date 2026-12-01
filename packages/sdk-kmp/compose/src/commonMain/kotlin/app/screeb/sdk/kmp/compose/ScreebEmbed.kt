@@ -1,4 +1,4 @@
-package app.screeb.sdk.kmp
+package app.screeb.sdk.kmp.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
