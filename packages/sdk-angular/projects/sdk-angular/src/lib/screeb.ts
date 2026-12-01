@@ -16,7 +16,7 @@ export class Screeb {
       const message =
         "Screeb instance is not loaded because `shouldLoad` is set to `false` in `ScreebModule` configuration.";
 
-      logger.log("warn", message);
+      logger.warn(message);
 
       return Promise.reject(message);
     }
@@ -27,7 +27,7 @@ export class Screeb {
         "set 'autoInit' to true in the `ScreebModule` configuration.",
       ].join("");
 
-      logger.log("warn", message);
+      logger.warn(message);
 
       return Promise.reject(message);
     }

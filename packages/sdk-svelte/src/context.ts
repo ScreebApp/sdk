@@ -25,8 +25,7 @@ export function useScreeb(): ScreebClient {
   const context = getContext<ScreebClient | undefined>(SCREEB_CONTEXT_KEY);
 
   if (!context) {
-    logger.log(
-      "warn",
+    logger.warn(
       "`useScreeb` must be called inside a component tree where `setScreebContext` or `provideScreeb` has been called.",
     );
   }

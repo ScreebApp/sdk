@@ -48,7 +48,7 @@ export const ScreebPlugin: Plugin = {
       if (!Screeb.isLoaded() && !shouldLoad) {
         const message =
           "Screeb instance is not loaded because `shouldLoad` is set to `false` in `ScreebPlugin`";
-        logger.log("warn", message);
+        logger.warn(message);
         return Promise.reject(message);
       }
       if (!isInitialized && !onlyLoaded) {
@@ -57,7 +57,7 @@ export const ScreebPlugin: Plugin = {
           `Please call 'init' before calling '${functionName}' or `,
           "set 'autoInit' to true in the ScreebPlugin config.",
         ].join("");
-        logger.log("warn", message);
+        logger.warn(message);
         return Promise.reject(message);
       }
       return Promise.resolve(callback());
@@ -104,8 +104,7 @@ export const ScreebPlugin: Plugin = {
           sdkVersion: CONSTANTS.version,
           ...options,
         }).catch(() =>
-          logger.log(
-            "warn",
+          logger.warn(
             "Screeb tag failed to load, it may be blocked by an ad blocker.",
           ),
         );
@@ -121,8 +120,7 @@ export const ScreebPlugin: Plugin = {
               reactiveConfig.spaNavigationHandler,
             );
           } else {
-            logger.log(
-              "warn",
+            logger.warn(
               "autoInit is set to true, but no websiteId have been provided.",
             );
           }

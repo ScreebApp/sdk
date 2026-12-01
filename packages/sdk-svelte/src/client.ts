@@ -34,7 +34,7 @@ export const createScreebClient = (config: ScreebConfig): ScreebClient => {
     if (!Screeb.isLoaded() && !shouldLoad) {
       const message =
         "Screeb instance is not loaded because `shouldLoad` is set to `false` in the Svelte provider";
-      logger.log("warn", message);
+      logger.warn(message);
       return Promise.reject(message);
     }
 
@@ -44,7 +44,7 @@ export const createScreebClient = (config: ScreebConfig): ScreebClient => {
         `Please call 'init' before calling '${functionName}' or `,
         "set 'autoInit' to true in the Svelte provider config.",
       ].join("");
-      logger.log("warn", message);
+      logger.warn(message);
       return Promise.reject(message);
     }
 
@@ -77,8 +77,7 @@ export const createScreebClient = (config: ScreebConfig): ScreebClient => {
         sdkVersion: CONSTANTS.version,
         ...options,
       }).catch(() =>
-        logger.log(
-          "warn",
+        logger.warn(
           "Screeb tag failed to load, it may be blocked by an ad blocker.",
         ),
       );
@@ -94,8 +93,7 @@ export const createScreebClient = (config: ScreebConfig): ScreebClient => {
           config.language,
         );
       } else {
-        logger.log(
-          "warn",
+        logger.warn(
           "autoInit is set to true, but no websiteId have been provided.",
         );
       }

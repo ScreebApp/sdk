@@ -52,8 +52,7 @@ export const ScreebProvider: React.FC<
   );
 
   if (invalidPropKeys.length > 0) {
-    logger.log(
-      "warn",
+    logger.warn(
       [
         "some invalid props were passed to ScreebProvider. ",
         `Please check following props: ${invalidPropKeys.join(", ")}.`,
@@ -71,7 +70,7 @@ export const ScreebProvider: React.FC<
         const message =
           "Screeb instance is not loaded because `shouldLoad` is set to `false` in `ScreebProvider`";
 
-        logger.log("warn", message);
+        logger.warn(message);
 
         return Promise.reject(message);
       }
@@ -82,7 +81,7 @@ export const ScreebProvider: React.FC<
           "set 'autoInit' to true in the ScreebProvider.",
         ].join("");
 
-        logger.log("warn", message);
+        logger.warn(message);
 
         return Promise.reject(message);
       }
@@ -140,8 +139,7 @@ export const ScreebProvider: React.FC<
           sdkVersion: CONSTANTS.version,
           ...options,
         }).catch(() =>
-          logger.log(
-            "warn",
+          logger.warn(
             "Screeb tag failed to load, it may be blocked by an ad blocker.",
           ),
         );
@@ -159,8 +157,7 @@ export const ScreebProvider: React.FC<
               spaNavigationHandler,
             );
           } else {
-            logger.log(
-              "warn",
+            logger.warn(
               "autoInit is set to true, but no websiteId have been provided.",
             );
           }
@@ -225,15 +222,4 @@ export const ScreebProvider: React.FC<
       {children}
     </ScreebContext.Provider>
   );
-};
-
-export const useScreebContext = () => {
-  const context = React.useContext(ScreebContext);
-
-  if (context === undefined) {
-    // eslint-disable-next-line no-console
-    console.warn("`useScreeb` must be used within `ScreebProvider`.");
-  }
-
-  return context as ScreebContextValues;
 };

@@ -46,8 +46,7 @@ export class ScreebModule {
       screeb
         .load(config.options)
         .catch(() =>
-          logger.log(
-            "warn",
+          logger.warn(
             "Screeb tag failed to load, it may be blocked by an ad blocker."
           )
         );
