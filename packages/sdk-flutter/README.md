@@ -68,6 +68,13 @@ PluginScreeb.setIdentity("<user-id>", properties: {
 });
 ```
 
+In-page surveys and embedded messages show in a slot inside your layout. Target it in Screeb with `#screeb-embed-<name>`:
+
+```dart
+// Full width, and as tall as the widget (0 when nothing shows).
+const ScreebEmbedView(name: 'home')
+```
+
 For a working example, see our [Screeb Flutter SDK example app](https://github.com/ScreebApp/sdk/tree/master/examples/example-flutter).
 
 For further information, see [our developer documentation](https://developers.screeb.app/sdk-flutter/install).

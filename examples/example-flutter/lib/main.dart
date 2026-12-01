@@ -278,10 +278,39 @@ class _MyAppState extends State<MyApp> {
                   child: const Text('Close SDK'),
                   onPressed: () => _closeSdk(),
                 ),
+                Builder(
+                  builder: (context) => ElevatedButton(
+                    child: const Text('Embed list'),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const EmbedListPage(),
+                      ),
+                    ),
+                  ),
+                ),
+                const ScreebEmbedView(name: 'inpage'),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// A slot in a list row, below the first screen.
+class EmbedListPage extends StatelessWidget {
+  const EmbedListPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Embed list')),
+      body: ListView.builder(
+        itemCount: 40,
+        itemBuilder: (context, index) => index == 12
+            ? const ScreebEmbedView(name: 'inpage')
+            : ListTile(title: Text('Row $index')),
       ),
     );
   }

@@ -11,6 +11,7 @@ public class PluginScreebPlugin: NSObject, FlutterPlugin {
     PluginScreebPlugin.channel = FlutterMethodChannel(name: "plugin_screeb", binaryMessenger: registrar.messenger())
     registrar.addMethodCallDelegate(instance, channel: PluginScreebPlugin.channel!)
     registrar.addApplicationDelegate(instance)
+    registrar.register(ScreebEmbedViewFactory(messenger: registrar.messenger()), withId: ScreebEmbedViewFactory.viewType)
   }
 
   public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {

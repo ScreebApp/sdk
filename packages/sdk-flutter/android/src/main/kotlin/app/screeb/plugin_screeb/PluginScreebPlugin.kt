@@ -19,6 +19,10 @@ class PluginScreebPlugin : FlutterPlugin, MethodCallHandler {
         channel = MethodChannel(flutterPluginBinding.binaryMessenger, "plugin_screeb")
         channel.setMethodCallHandler(this)
         context = flutterPluginBinding.applicationContext
+        flutterPluginBinding.platformViewRegistry.registerViewFactory(
+            ScreebEmbedViewFactory.VIEW_TYPE,
+            ScreebEmbedViewFactory(flutterPluginBinding.binaryMessenger),
+        )
         Screeb.setSecondarySDK("flutter", "4.4.1")
     }
 
