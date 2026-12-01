@@ -32,7 +32,9 @@ module.exports = {
             // ruleset, disable the JS one.
             rules: {
                 "@typescript-eslint/no-array-constructor": "warn",
-                "no-array-constructor": "off"
+                "no-array-constructor": "off",
+                // The core rule reports parameter names in function types.
+                "no-unused-vars": "off"
             }
         }
     ],

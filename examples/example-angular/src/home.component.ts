@@ -114,7 +114,6 @@ const MESSAGE_ID = "642929b9-28f1-4cb5-b153-f482777e0003";
 export class HomeComponent {
   result = "";
 
-  // eslint-disable-next-line no-unused-vars
   constructor(@Inject(Screeb) private screeb: Screeb) {}
 
   async initSdk(): Promise<void> {

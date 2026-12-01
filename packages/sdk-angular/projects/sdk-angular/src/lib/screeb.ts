@@ -9,7 +9,6 @@ import { ScreebConfig } from "./screeb-config";
 export class Screeb {
   private isInitialized = false;
 
-  // eslint-disable-next-line no-unused-vars
   constructor(@Inject(ScreebConfig) private config: ScreebConfig) {}
 
   private async ensureScreeb(functionName: string, onlyLoaded = false) {

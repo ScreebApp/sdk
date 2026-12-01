@@ -44,7 +44,6 @@ export const ScreebProvider: React.FC<
   }
 
   const ensureScreeb = React.useCallback(
-    // eslint-disable-next-line no-unused-vars
     async function <T extends (...args: unknown[]) => ReturnType<T>>(
       functionName: string,
       callback: T,
