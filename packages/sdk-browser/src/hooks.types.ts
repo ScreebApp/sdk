@@ -77,21 +77,17 @@ export type HookCommonPropertiesMessage = HookCommonProperties & {
   message: Message;
 };
 
-// eslint-disable-next-line no-unused-vars
 export type HookOnReady = (data: { channel: Channel; user: User }) => void;
 
 export type HookOnSurveyDisplayAllowed = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesSurvey,
 ) => boolean;
 
 export type HookOnMessageDisplayAllowed = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesSurvey,
 ) => boolean;
 
 export type HookOnSurveyShowed = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesSurvey & {
     response: {
       id: string;
@@ -101,7 +97,6 @@ export type HookOnSurveyShowed = (
 ) => void;
 
 export type HookOnSurveyStarted = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesSurvey & {
     response: {
       id: string;
@@ -110,7 +105,6 @@ export type HookOnSurveyStarted = (
 ) => void;
 
 export type HookOnSurveyCompleted = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesSurvey & {
     response: {
       id: string;
@@ -120,7 +114,6 @@ export type HookOnSurveyCompleted = (
 ) => void;
 
 export type HookOnSurveyHidden = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesSurvey & {
     response: {
       id: string;
@@ -131,7 +124,6 @@ export type HookOnSurveyHidden = (
 ) => void;
 
 export type HookOnMessageShowed = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesMessage & {
     response: {
       id: string;
@@ -141,7 +133,6 @@ export type HookOnMessageShowed = (
 ) => void;
 
 export type HookOnMessageStarted = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesMessage & {
     response: {
       id: string;
@@ -150,7 +141,6 @@ export type HookOnMessageStarted = (
 ) => void;
 
 export type HookOnMessageCompleted = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesMessage & {
     response: {
       id: string;
@@ -160,7 +150,6 @@ export type HookOnMessageCompleted = (
 ) => void;
 
 export type HookOnMessageHidden = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesMessage & {
     response: {
       id: string;
@@ -171,7 +160,6 @@ export type HookOnMessageHidden = (
 ) => void;
 
 export type HookOnQuestionReplied = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesSurvey & {
     response: {
       id: string;
@@ -184,7 +172,6 @@ export type HookOnQuestionReplied = (
 ) => void;
 
 export type HookOnButtonNavigateStarted = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesSurvey & {
     response: {
       id: string;
@@ -197,7 +184,6 @@ export type HookOnButtonNavigateStarted = (
 ) => void;
 
 export type HookOnButtonNavigateCompleted = (
-  // eslint-disable-next-line no-unused-vars
   data: HookCommonPropertiesSurvey & {
     response: {
       id: string;

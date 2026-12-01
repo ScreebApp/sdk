@@ -63,19 +63,15 @@ export type ScreebOptions = {
  * Angular Router setups do, so this is only needed for custom routers). May be
  * async so `onButtonNavigateCompleted` can await the route change.
  */
-// eslint-disable-next-line no-unused-vars
 export type SpaNavigationHandler = (url: string) => void | Promise<void>;
 
-// eslint-disable-next-line no-unused-vars
 export type ScreebFunction = (..._: unknown[]) => void | Promise<unknown>;
 
 /** This is the Screeb object publicly exposed in browser `window`. */
 export type ScreebObject = ScreebFunction & {
   q?: {
     args: unknown[];
-    // eslint-disable-next-line no-unused-vars
     ko: (reason?: unknown) => void;
-    // eslint-disable-next-line no-unused-vars
     ok: (value?: unknown) => void;
     v: number;
   }[];

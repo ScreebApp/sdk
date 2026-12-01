@@ -72,5 +72,18 @@ describe("Screeb", () => {
         v: 1,
       });
     });
+
+    it("should pass init hooks without a user identity", () => {
+      Screeb.load();
+      const hooks = { onReady: jest.fn(), version: "1.0.0" };
+
+      Screeb.init("website-uuid", undefined, undefined, hooks);
+
+      expect(window.$screeb?.q?.at(-1)?.args).toEqual([
+        "init",
+        "website-uuid",
+        { hooks },
+      ]);
+    });
   });
 });
