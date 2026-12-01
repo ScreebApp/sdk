@@ -37,6 +37,7 @@
     <Compile Include="Platforms/Android/Screeb.Android.cs" />
     <Compile Include="Platforms/Android/HooksAndroid.cs" />
     <Compile Include="Platforms/Android/ScreebView.Android.cs" />
+    <Compile Include="Platforms/Android/ScreebEmbedView.Android.cs" />
   </ItemGroup>
 
   <!-- iOS: activate bgen binding generation -->
@@ -52,6 +53,7 @@
     <Compile Include="Platforms/iOS/Screeb.iOS.cs" />
     <Compile Include="Platforms/iOS/HooksIOS.cs" />
     <Compile Include="Platforms/iOS/ScreebView.iOS.cs" />
+    <Compile Include="Platforms/iOS/ScreebEmbedView.iOS.cs" />
   </ItemGroup>
 
   <!-- Android native binding -->
