@@ -42,7 +42,7 @@ export class ScreebModule {
     @Inject(Screeb) screeb: Screeb
   ) {
     if (config.shouldLoad ?? true) {
-      screeb.load();
+      screeb.load(config.options);
     }
 
     if ((config.autoInit ?? false) && config.websiteId) {
