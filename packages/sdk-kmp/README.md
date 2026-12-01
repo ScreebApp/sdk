@@ -45,6 +45,8 @@ commonMain.dependencies {
 ```
 
 > **Building from source:** Android uses `SCREEB_ANDROID_SDK_VERSION` and iOS uses `SCREEB_IOS_SDK_VERSION`, so both native SDKs can move independently. Screeb contributors can set `SCREEB_USE_LOCAL_SDK=true` to build against sibling `../sdk-android` and `../sdk-ios` checkouts without publishing native releases.
+>
+> Since native SDK 5.1.0, `sdk-android` needs Gradle 9.6, which this project's Gradle cannot include: run `./gradlew :sdk:publishReleasePublicationToMavenLocal` in `sdk-android`, put the local `Screeb.xcframework` at `native/ios/`, and build without `SCREEB_USE_LOCAL_SDK`, adding `mavenLocal()` to the repositories through a Gradle init script (`settingsEvaluated { dependencyResolutionManagement.repositories.mavenLocal() }`).
 
 ## Package Size
 
