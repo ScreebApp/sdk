@@ -105,8 +105,10 @@ view.screebMaskText()
 view.screebNoCapture()
 view.screebId("checkout_button")
 
-// In-page slot, targeted in Screeb with #screeb-embed-home: a native View (Android) or UIView (iOS)
-// as tall as the widget. Compose's AndroidView follows that height; UIKitView needs an explicit one.
+// In-page slot, targeted in Screeb with #screeb-embed-home, as tall as the widget (0 when nothing shows).
+// Compose Multiplatform:
+ScreebEmbed("home", Modifier.fillMaxWidth())
+// Native views: a View (Android) or UIView (iOS). Compose's AndroidView follows its height; UIKitView needs an explicit one.
 val slot = ScreebEmbedView(context, "home") // Android
 val slot = ScreebEmbedView("home")          // iOS
 

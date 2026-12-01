@@ -4,6 +4,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     kotlin("multiplatform") version "2.1.0"
     id("com.android.library") version "8.7.3"
+    id("org.jetbrains.compose") version "1.7.3"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.1.0"
     id("maven-publish")
     id("signing")
     id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
@@ -85,6 +87,9 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+            implementation(compose.runtime)
+            implementation(compose.ui)
+            implementation(compose.foundation)
         }
         androidMain.dependencies {
             implementation("app.screeb.sdk:survey:$screebAndroidSdkVersion")

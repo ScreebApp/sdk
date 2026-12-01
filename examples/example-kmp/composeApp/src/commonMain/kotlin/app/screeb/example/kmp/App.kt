@@ -1,12 +1,15 @@
 package app.screeb.example.kmp
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.screeb.sdk.kmp.Screeb
+import app.screeb.sdk.kmp.ScreebEmbed
 import app.screeb.sdk.kmp.ScreebInitOptions
 import kotlinx.coroutines.launch
 
@@ -28,7 +31,7 @@ fun App(channelId: String) {
 
     MaterialTheme {
         Column(
-            modifier = Modifier.fillMaxSize().padding(24.dp),
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -165,6 +168,9 @@ fun App(channelId: String) {
                     status = if (ok == true) "SDK closed" else "SDK close failed"
                 }
             }) { Text("Close SDK") }
+
+            // Full width, and as tall as the widget (0 when nothing shows).
+            ScreebEmbed("inpage", Modifier.fillMaxWidth())
         }
     }
 }
