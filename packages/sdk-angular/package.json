@@ -45,7 +45,7 @@
     "build:doc": "typedoc projects/sdk-angular/src/public-api.ts",
     "clean": "rm -Rf dist",
     "lint": "eslint .",
-    "test": "echo \"no unit tests yet\"",
+    "test": "ng test --watch=false --browsers=ChromeHeadless",
     "replace-version": "replace-in-files --string='0.0.0-dev' --replacement=$npm_package_version projects/sdk-angular/src/lib/constants.ts"
   },
   "dependencies": {
@@ -55,10 +55,10 @@
     "@angular-devkit/build-angular": "^16.2.16",
     "@angular/animations": "^16.2.12",
     "@angular/cli": "~16.2.16",
-    "@angular/common": ">=16",
+    "@angular/common": "^16.2.12",
     "@angular/compiler": "^16.2.12",
     "@angular/compiler-cli": "^16.2.12",
-    "@angular/core": ">=16",
+    "@angular/core": "^16.2.12",
     "@angular/forms": "^16.2.12",
     "@angular/platform-browser": "^16.2.12",
     "@angular/platform-browser-dynamic": "^16.2.12",
