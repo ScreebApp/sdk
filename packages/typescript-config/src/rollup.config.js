@@ -1,21 +1,16 @@
-import glob from 'glob'
-import path from 'path'
 import fs from 'fs'
 
 import typescript from '@rollup/plugin-typescript';
 import terser from '@rollup/plugin-terser';
 
-const watcher = (globs) => ({
-  buildStart () {
-    for (const item of globs) {
-      glob.sync(path.resolve(item)).forEach((filename) => { this.addWatchFile(filename) })
-    }
-  }
-})
+const pkg = () => JSON.parse(fs.readFileSync('package.json', 'utf8'))
+
+const { dependencies = {}, peerDependencies = {} } = pkg()
+const externals = Object.keys({ ...dependencies, ...peerDependencies })
 
 const updateVersion = () => ({
-  renderStart (outputOptions, inputOptions) {
-    outputOptions.footer = () => `CONSTANTS.version = '${JSON.parse(fs.readFileSync('package.json', 'utf8')).version}'`
+  renderStart (outputOptions) {
+    outputOptions.footer = () => `CONSTANTS.version = '${pkg().version}'`
   }
 })
 
@@ -28,6 +23,7 @@ const minify = () => terser({
 
 export default {
     input: "src/index.ts",
+    external: (id) => externals.some((name) => id === name || id.startsWith(`${name}/`)),
     output: [
         {
             plugins: [
@@ -46,7 +42,7 @@ export default {
         },
     ],
     plugins: [
-        watcher(['package.json']),
+        { buildStart () { this.addWatchFile('package.json') } },
         typescript({ tsconfig: './tsconfig.json' }),
     ]
 };
