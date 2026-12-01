@@ -157,12 +157,15 @@ export const init = (
 
   if (userId || userProperties) {
     identityObject = {
-      hooks: hooks,
       identity: {
         id: userId,
         properties: userProperties,
       },
     };
+  }
+
+  if (hooks) {
+    identityObject = { ...identityObject, hooks };
   }
 
   if (language) {
