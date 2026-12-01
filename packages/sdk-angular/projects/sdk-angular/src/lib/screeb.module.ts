@@ -1,4 +1,5 @@
 import { Inject, ModuleWithProviders, NgModule } from "@angular/core";
+import * as logger from "./logger";
 import { Screeb } from "./screeb";
 import { ScreebConfig } from "./screeb-config";
 
@@ -42,7 +43,14 @@ export class ScreebModule {
     @Inject(Screeb) screeb: Screeb
   ) {
     if (config.shouldLoad ?? true) {
-      screeb.load(config.options);
+      screeb
+        .load(config.options)
+        .catch(() =>
+          logger.log(
+            "warn",
+            "Screeb tag failed to load, it may be blocked by an ad blocker."
+          )
+        );
     }
 
     if ((config.autoInit ?? false) && config.websiteId) {

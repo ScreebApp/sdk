@@ -58,7 +58,12 @@ export const createScreebClient = (config: ScreebConfig): ScreebClient => {
         sdkName: "sdk-svelte",
         sdkVersion: CONSTANTS.version,
         ...options,
-      });
+      }).catch(() =>
+        logger.log(
+          "warn",
+          "Screeb tag failed to load, it may be blocked by an ad blocker.",
+        ),
+      );
     }
 
     if (config.autoInit && !isInitialized) {

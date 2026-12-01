@@ -32,4 +32,21 @@ describe("ScreebModule", () => {
       endpoints: { rpc: "https://rpc.example.test" },
     });
   });
+
+  it("should warn when the tag fails to load", async () => {
+    const warn = spyOn(console, "warn");
+    TestBed.configureTestingModule({
+      imports: [ScreebModule.forRoot({ options: { screebEndpoint: TAG_URL } })],
+    });
+    TestBed.inject(ScreebModule);
+
+    document
+      .querySelector(`script[src$="${TAG_URL}"]`)
+      ?.dispatchEvent(new Event("error"));
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(warn).toHaveBeenCalledWith(
+      jasmine.stringContaining("Screeb tag failed to load")
+    );
+  });
 });

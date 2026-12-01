@@ -181,7 +181,12 @@ export const ScreebProvider: React.FC<
           sdkName: "sdk-react",
           sdkVersion: CONSTANTS.version,
           ...options,
-        });
+        }).catch(() =>
+          logger.log(
+            "warn",
+            "Screeb tag failed to load, it may be blocked by an ad blocker.",
+          ),
+        );
 
         isLoaded.current = true;
 

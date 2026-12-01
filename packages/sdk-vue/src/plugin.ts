@@ -149,7 +149,12 @@ export const ScreebPlugin: Plugin = {
           sdkName: "sdk-vue",
           sdkVersion: CONSTANTS.version,
           ...options,
-        });
+        }).catch(() =>
+          logger.log(
+            "warn",
+            "Screeb tag failed to load, it may be blocked by an ad blocker.",
+          ),
+        );
 
         if (reactiveConfig.autoInit ?? false) {
           if (reactiveConfig.websiteId) {
