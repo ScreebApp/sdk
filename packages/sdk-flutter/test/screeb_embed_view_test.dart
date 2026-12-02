@@ -33,11 +33,15 @@ void main() {
     await tester.pump();
   }
 
-  Widget slotIn(Widget Function(Widget slot) wrap) => Directionality(
+  Widget slotIn(
+    Widget Function(Widget slot) wrap, {
+    String name = 'home',
+  }) =>
+      Directionality(
         textDirection: TextDirection.ltr,
         child: Align(
           alignment: Alignment.topCenter,
-          child: wrap(const ScreebEmbedView(name: 'home')),
+          child: wrap(ScreebEmbedView(name: name)),
         ),
       );
 
@@ -79,4 +83,22 @@ void main() {
 
     expect(tester.getSize(find.byType(UiKitView)).height, 300);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets('recreates the native slot when its name changes',
+        (tester) async {
+      await tester.pumpWidget(slotIn((slot) => slot, name: 'home'));
+      await reportHeight(tester, 120);
+
+      await tester.pumpWidget(slotIn((slot) => slot, name: 'checkout'));
+
+      expect(created, hasLength(2));
+      final params = created.last['params'] as Uint8List;
+      expect(
+          const StandardMessageCodec()
+              .decodeMessage(ByteData.sublistView(params)),
+          'checkout');
+      expect(tester.getSize(find.byType(ScreebEmbedView)).height, 0);
+    }, variant: TargetPlatformVariant.only(platform));
+  }
 }

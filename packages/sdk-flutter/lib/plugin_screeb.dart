@@ -331,11 +331,22 @@ class _ScreebEmbedViewState extends State<ScreebEmbedView> {
   }
 
   @override
+  void didUpdateWidget(covariant ScreebEmbedView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.name != widget.name) {
+      _channel?.setMethodCallHandler(null);
+      _channel = null;
+      _height = 0;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final Widget view;
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         view = AndroidView(
+          key: ValueKey(widget.name),
           viewType: _viewType,
           creationParams: widget.name,
           creationParamsCodec: const StandardMessageCodec(),
@@ -343,6 +354,7 @@ class _ScreebEmbedViewState extends State<ScreebEmbedView> {
         );
       case TargetPlatform.iOS:
         view = UiKitView(
+          key: ValueKey(widget.name),
           viewType: _viewType,
           creationParams: widget.name,
           creationParamsCodec: const StandardMessageCodec(),
