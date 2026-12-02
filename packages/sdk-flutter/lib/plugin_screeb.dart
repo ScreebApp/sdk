@@ -300,7 +300,7 @@ class PluginScreeb {
 /// It takes the width its parent gives it and the height of the widget, 0 when nothing shows.
 /// A parent that forces a height (a fit-to-parent widget) wins over the widget's height.
 class ScreebEmbedView extends StatefulWidget {
-  const ScreebEmbedView({Key? key, required this.name}) : super(key: key);
+  const ScreebEmbedView({super.key, required this.name});
 
   /// Slot name: letters, digits, `-` and `_`. Target it in Screeb with `#screeb-embed-<name>`.
   final String name;
