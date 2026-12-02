@@ -7,7 +7,7 @@ public class PluginScreebPlugin: NSObject, FlutterPlugin {
   static let instance = PluginScreebPlugin()
 
   public static func register(with registrar: FlutterPluginRegistrar) {
-    Screeb.setSecondarySDK(name: "flutter", version: "4.4.1")
+    Screeb.setSecondarySDK(name: "flutter", version: "5.0.0")
     PluginScreebPlugin.channel = FlutterMethodChannel(name: "plugin_screeb", binaryMessenger: registrar.messenger())
     registrar.addMethodCallDelegate(instance, channel: PluginScreebPlugin.channel!)
     registrar.addApplicationDelegate(instance)
@@ -145,6 +145,13 @@ public class PluginScreebPlugin: NSObject, FlutterPlugin {
         case "resetIdentity":
             Screeb.resetIdentity()
             result(true)
+        case "setAnonymousId":
+            if let anonymousId = args[0] as? String {
+                Screeb.setAnonymousId(anonymousId: anonymousId)
+                result(true)
+            } else {
+                result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
+            }
         case "getIdentity":
             Screeb.getIdentity { identity, error in
                 if let error = error {

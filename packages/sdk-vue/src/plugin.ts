@@ -28,6 +28,7 @@ const COMMANDS = [
   "messageStart",
   "sessionReplayStart",
   "sessionReplayStop",
+  "setAnonymousId",
   "surveyClose",
   "surveyStart",
   "targetingDebug",

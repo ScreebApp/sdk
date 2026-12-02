@@ -1,25 +1,21 @@
-import UIKit
 import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
 import Screeb
+import UIKit
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
   func application(
     _ application: UIApplication,
-    configurationForConnecting connectingSceneSession: UISceneSession,
-    options: UIScene.ConnectionOptions
-  ) -> UISceneConfiguration {
-    UISceneConfiguration(name: "Default", sessionRole: connectingSceneSession.role)
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+  ) -> Bool {
+    true
   }
 }
 
-// iOS 27 stops apps that do not adopt the scene lifecycle at launch.
-class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate {
   var window: UIWindow?
-
-  var reactNativeDelegate: ReactNativeDelegate?
   var reactNativeFactory: RCTReactNativeFactory?
 
   func scene(
@@ -28,19 +24,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     options connectionOptions: UIScene.ConnectionOptions
   ) {
     guard let windowScene = scene as? UIWindowScene else { return }
-    let delegate = ReactNativeDelegate()
-    let factory = RCTReactNativeFactory(delegate: delegate)
-    delegate.dependencyProvider = RCTAppDependencyProvider()
 
-    reactNativeDelegate = delegate
-    reactNativeFactory = factory
-
+    dependencyProvider = RCTAppDependencyProvider()
+    reactNativeFactory = RCTReactNativeFactory(delegate: self)
     window = UIWindow(windowScene: windowScene)
-
-    factory.startReactNative(
+    reactNativeFactory?.startReactNative(
       withModuleName: "ScreebReactNativeExample",
       in: window,
-      launchOptions: nil
+      connectionOptions: connectionOptions
     )
 
     // Cold start from a deep link (app not running when the URL was opened).
@@ -48,14 +39,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   }
 
   func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-    // Screeb deep links (screeb-* scheme): editor, survey and message links open in-app.
-    Screeb.handleDeepLink(url: URLContexts.first?.url)
-  }
-}
-
-class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
-  override func sourceURL(for bridge: RCTBridge) -> URL? {
-    self.bundleURL()
+    // Screeb deep links (screeb-* scheme): editor/survey/message links open in-app.
+    URLContexts.forEach { Screeb.handleDeepLink(url: $0.url) }
   }
 
   override func bundleURL() -> URL? {

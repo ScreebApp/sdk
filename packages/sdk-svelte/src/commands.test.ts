@@ -17,6 +17,7 @@ const COMMANDS: [string, unknown[]][] = [
   ["messageStart", ["message", false, { plan: "pro" }, {}, "fr"]],
   ["sessionReplayStart", []],
   ["sessionReplayStop", []],
+  ["setAnonymousId", ["anonymous"]],
   ["surveyClose", []],
   ["surveyStart", ["survey"]],
   [

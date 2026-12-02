@@ -1,6 +1,6 @@
 name: plugin_screeb
 description: Continuous Product Discovery
-version: 4.4.1
+version: 5.0.0
 homepage: https://screeb.app
 repository: https://github.com/ScreebApp/sdk
 
@@ -17,7 +17,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^2.0.1
+  flutter_lints: ^6.0.0
 flutter:
   plugin:
     platforms:

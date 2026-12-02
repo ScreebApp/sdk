@@ -156,6 +156,21 @@ export type IdentityFunction = (
 export type IdentityGetFunction = () => Promise<ScreebIdentityGetReturn>;
 
 /**
+ * Tells Screeb which anonymous id your CDP already uses for the current visitor
+ * (Amplitude device id, Segment or RudderStack anonymous id). Screeb adopts it on the
+ * current respondent, or switches to the respondent the CDP webhook already created for
+ * it. The respondent stays anonymous. 5 to 128 characters. Call it right after `init`.
+ *
+ * @example
+ * ```ts
+ * const { setAnonymousId } = useScreeb();
+ *
+ * setAnonymousId(amplitude.getDeviceId());
+ * ```
+ */
+export type SetAnonymousIdFunction = (anonymousId: string) => Promise<unknown>;
+
+/**
  * Assigns the current user to a group.
  *
  * @param groupName
@@ -464,6 +479,7 @@ export type ScreebContextValues = {
   identityGroupUnassign: IdentityGroupUnassignFunction;
   identityProperties: IdentityPropertiesFunction;
   identityReset: IdentityResetFunction;
+  setAnonymousId: SetAnonymousIdFunction;
   init: InitFunction;
   load: LoadFunction;
   surveyClose: SurveyCloseFunction;

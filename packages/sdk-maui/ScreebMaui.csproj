@@ -9,7 +9,7 @@
     <UseMaui>true</UseMaui>
     <!-- NuGet metadata -->
     <PackageId>Screeb.Maui</PackageId>
-    <Version>4.4.1</Version>
+    <Version>5.0.0</Version>
     <Authors>Screeb</Authors>
     <Company>Screeb</Company>
     <Description>Screeb Continuous Product Discovery SDK for .NET MAUI (Android + iOS)</Description>
@@ -81,6 +81,7 @@
     <PackageReference Include="Xamarin.AndroidX.Activity.Ktx" Version="1.12.4.1" />
     <PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.6.0" />
     <PackageReference Include="Xamarin.AndroidX.Core.Core.Ktx" Version="1.18.0" />
+    <PackageReference Include="Xamarin.AndroidX.Fragment" Version="1.8.9.2" />
     <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.8.9.2" />
     <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData" Version="2.10.0.2" />
     <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx" Version="2.10.0.2" />

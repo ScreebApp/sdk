@@ -27,7 +27,7 @@ class ScreebReactNativeModule(reactContext: ReactApplicationContext) :
     language: String?,
     promise: Promise
   ) {
-    Screeb.setSecondarySDK("react-native", "4.4.1")
+    Screeb.setSecondarySDK("react-native", "5.0.0")
     val mapHooks = makeHooks(hooks)
 
     Handler(Looper.getMainLooper()).post {
@@ -171,6 +171,13 @@ class ScreebReactNativeModule(reactContext: ReactApplicationContext) :
   override fun resetIdentity(promise: Promise) {
     Handler(Looper.getMainLooper()).post {
       Screeb.resetIdentity()
+      promise.resolve(null)
+    }
+  }
+
+  override fun setAnonymousId(anonymousId: String, promise: Promise) {
+    Handler(Looper.getMainLooper()).post {
+      Screeb.setAnonymousId(anonymousId)
       promise.resolve(null)
     }
   }

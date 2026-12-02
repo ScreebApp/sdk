@@ -28,7 +28,7 @@ class ScreebReactNative: RCTEventEmitter {
       resolve: @escaping RCTPromiseResolveBlock,
       reject: @escaping RCTPromiseRejectBlock
     ) {
-    Screeb.setSecondarySDK(name: "react-native", version: "4.4.1")
+    Screeb.setSecondarySDK(name: "react-native", version: "5.0.0")
     let mapHooks = makeHooks(hooks_)
 
     let initOptionsDict: NSDictionary = NSDictionary(dictionary: (initOptions_ ?? [:]).compactMapValues { $0 })
@@ -101,6 +101,13 @@ class ScreebReactNative: RCTEventEmitter {
   @objc func resetIdentity(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock){
     DispatchQueue.main.async {
       Screeb.resetIdentity()
+      resolve(nil)
+    }
+  }
+
+  @objc func setAnonymousId(_ anonymousId: String, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock){
+    DispatchQueue.main.async {
+      Screeb.setAnonymousId(anonymousId: anonymousId)
       resolve(nil)
     }
   }

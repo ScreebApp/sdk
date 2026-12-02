@@ -53,6 +53,8 @@ export type IdentityFunction = (
 
 export type IdentityGetFunction = () => Promise<ScreebIdentityGetReturn>;
 
+export type SetAnonymousIdFunction = (anonymousId: string) => Promise<unknown>;
+
 export type IdentityGroupAssignFunction = (
   groupName: string,
   groupType?: string,
@@ -121,6 +123,7 @@ export type ScreebContextValues = {
   identityGroupUnassign: IdentityGroupUnassignFunction;
   identityProperties: IdentityPropertiesFunction;
   identityReset: IdentityResetFunction;
+  setAnonymousId: SetAnonymousIdFunction;
   init: InitFunction;
   load: LoadFunction;
   surveyClose: SurveyCloseFunction;

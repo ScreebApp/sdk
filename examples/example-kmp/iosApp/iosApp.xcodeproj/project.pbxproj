@@ -58,7 +58,7 @@
 			buildConfigurationList = AA10000000000000000000D0 /* Build configuration list for PBXNativeTarget "iosApp" */;
 			buildPhases = (
 				AA10000000000000000000E3 /* Compile Kotlin Framework */,
-				AA10000000000000000000E4 /* Stage Screeb.framework */,
+				AA10000000000000000000E4 /* Embed Screeb.framework */,
 				AA10000000000000000000E5 /* Sources */,
 				AA10000000000000000000E2 /* Frameworks */,
 			);
@@ -115,7 +115,7 @@
 			shellPath = /bin/sh;
 			shellScript = "cd \"$SRCROOT/..\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode\n";
 		};
-		AA10000000000000000000E4 /* Stage Screeb.framework */ = {
+		AA10000000000000000000E4 /* Embed Screeb.framework */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -123,12 +123,12 @@
 			);
 			inputPaths = (
 			);
-			name = "Stage Screeb.framework";
+			name = "Embed Screeb.framework";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Xcode resolves .xcframework references before any phase runs, so copy the platform slice here instead.\nif [ \"$SCREEB_USE_LOCAL_SDK\" = \"true\" ]; then\n  XCF=\"$SRCROOT/../../../packages/sdk-kmp/build/local-ios/Screeb.xcframework\"\nelse\n  XCF=\"$SRCROOT/../../../packages/sdk-kmp/native/ios/Screeb.xcframework\"\nfi\nif [ \"$PLATFORM_NAME\" = \"iphonesimulator\" ]; then SLICE=ios-arm64_x86_64-simulator; else SLICE=ios-arm64; fi\nset -e\nrsync -a --delete \"$XCF/$SLICE/Screeb.framework\" \"$BUILT_PRODUCTS_DIR/\"\nEMBED=\"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH\"\nmkdir -p \"$EMBED\"\nrsync -a --delete --exclude Headers --exclude PrivateHeaders --exclude Modules \"$XCF/$SLICE/Screeb.framework\" \"$EMBED/\"\ncodesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY:--}\" \"$EMBED/Screeb.framework\"\n";
+			shellScript = "set -e\n# Copy the Screeb.framework slice for this platform (local build or packaged) and embed it.\nif [ \"$SCREEB_USE_LOCAL_SDK\" = \"true\" ]; then\n  XCFRAMEWORK=\"$SRCROOT/../../../packages/sdk-kmp/build/local-ios/Screeb.xcframework\"\nelse\n  XCFRAMEWORK=\"$SRCROOT/../../../packages/sdk-kmp/native/ios/Screeb.xcframework\"\nfi\nif [ \"$PLATFORM_NAME\" = \"iphonesimulator\" ]; then SLICE=ios-arm64_x86_64-simulator; else SLICE=ios-arm64; fi\nmkdir -p \"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH\"\nrsync -a --delete \"$XCFRAMEWORK/$SLICE/Screeb.framework\" \"$BUILT_PRODUCTS_DIR/\"\nrsync -a --delete \"$XCFRAMEWORK/$SLICE/Screeb.framework\" \"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/\"\ncodesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY:--}\" \"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/Screeb.framework\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

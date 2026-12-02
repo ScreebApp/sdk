@@ -3,17 +3,8 @@ import ComposeApp
 import Screeb
 
 @main
-class AppDelegate: UIResponder, UIApplicationDelegate {
-    func application(
-        _ application: UIApplication,
-        configurationForConnecting connectingSceneSession: UISceneSession,
-        options: UIScene.ConnectionOptions
-    ) -> UISceneConfiguration {
-        UISceneConfiguration(name: "Default", sessionRole: connectingSceneSession.role)
-    }
-}
+class AppDelegate: UIResponder, UIApplicationDelegate {}
 
-// iOS 27 stops apps that do not adopt the scene lifecycle at launch.
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
@@ -32,7 +23,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-        // Screeb deep links (screeb-* scheme): editor, survey and message links open in-app.
-        Screeb.handleDeepLink(url: URLContexts.first?.url)
+        // Screeb deep links (screeb-* scheme): editor/survey/message links open in-app.
+        URLContexts.forEach { Screeb.handleDeepLink(url: $0.url) }
     }
 }
