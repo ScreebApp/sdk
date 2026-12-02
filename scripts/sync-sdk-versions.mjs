@@ -88,7 +88,8 @@ const manifest = readManifest();
 const changedFiles = [];
 
 function writeIfNeeded(file, before, after) {
-  if (after === before) {
+  const normalizeLineEndings = (text) => text.replace(/\r\n/g, "\n");
+  if (normalizeLineEndings(after) === normalizeLineEndings(before)) {
     return;
   }
   if (check) {
