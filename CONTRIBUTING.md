@@ -85,16 +85,14 @@ We use [Conventional Commits](https://www.conventionalcommits.org/):
 
 ## Releasing
 
-Each package is released independently. Releases are triggered by pushing a git tag:
+Each package is released independently.
 
 ```bash
 # JS packages — use Lerna
 npm run version
 
-# Flutter
-# 1. Bump version in packages/sdk-flutter/pubspec.yaml
-git tag sdk-flutter/vX.Y.Z && git push --tags
-
-# MAUI (NuGet)
-git tag sdk-maui/v0.1.0 && git push --tags
+# Flutter and MAUI
+# Bump the package version, then create a GitHub draft release with the matching
+# tag (sdk-flutter/vX.Y.Z or sdk-maui/vX.Y.Z). Add/review the release notes and
+# publish the release; publishing it triggers the package workflow.
 ```
