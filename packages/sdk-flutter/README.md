@@ -74,7 +74,7 @@ For further information, see [our developer documentation](https://developers.sc
 
 ## Changelog
 
-[See here.](https://www.notion.so/screeb/Flutter-SDK-af72e1f601ac4785aa81bd13a61858c7)
+[See here.](https://developers.screeb.app/sdk-flutter/changelog)
 
 ## Support
 
