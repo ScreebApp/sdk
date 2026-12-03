@@ -9,6 +9,9 @@ public partial class MainPage : ContentPage
         InitializeComponent();
     }
 
+    private async void OnEmbedListClicked(object sender, EventArgs e) =>
+        await Navigation.PushModalAsync(new EmbedListPage());
+
     private async void OnInitSdkClicked(object sender, EventArgs e)
     {
         try

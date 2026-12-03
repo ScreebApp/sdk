@@ -1,7 +1,7 @@
 {
   "native": {
-    "android": "5.0.0",
-    "ios": "5.0.0"
+    "android": "5.1.0",
+    "ios": "5.1.0"
   },
   "wrappers": {
     "flutter": "5.0.0",

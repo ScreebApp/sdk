@@ -9,7 +9,6 @@ import { ScreebConfig } from "./screeb-config";
 export class Screeb {
   private isInitialized = false;
 
-  // eslint-disable-next-line no-unused-vars
   constructor(@Inject(ScreebConfig) private config: ScreebConfig) {}
 
   private async ensureScreeb(functionName: string, onlyLoaded = false) {
@@ -17,7 +16,7 @@ export class Screeb {
       const message =
         "Screeb instance is not loaded because `shouldLoad` is set to `false` in `ScreebModule` configuration.";
 
-      logger.log("warn", message);
+      logger.warn(message);
 
       return Promise.reject(message);
     }
@@ -28,7 +27,7 @@ export class Screeb {
         "set 'autoInit' to true in the `ScreebModule` configuration.",
       ].join("");
 
-      logger.log("warn", message);
+      logger.warn(message);
 
       return Promise.reject(message);
     }

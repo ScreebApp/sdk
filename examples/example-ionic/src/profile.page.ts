@@ -64,7 +64,6 @@ import { Screeb } from "@screeb/sdk-angular";
   `,
 })
 export class ProfilePage implements OnInit {
-  // eslint-disable-next-line no-unused-vars
   constructor(@Inject(Screeb) private screeb: Screeb) {}
 
   ngOnInit(): void {

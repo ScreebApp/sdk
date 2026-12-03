@@ -26,7 +26,8 @@ kotlin {
             implementation("org.jetbrains.compose.runtime:runtime:1.12.2")
             implementation("org.jetbrains.compose.foundation:foundation:1.12.2")
             implementation("org.jetbrains.compose.material3:material3:1.9.0")
-            api("app.screeb.sdk.kmp:screeb-kmp:0.1.0")
+            api("app.screeb.sdk.kmp:sdk-kmp:5.0.0")
+            implementation("app.screeb.sdk.kmp:sdk-kmp-compose:5.0.0")
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
         }
     }

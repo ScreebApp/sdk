@@ -106,6 +106,20 @@ var hooks = new ScreebHooks
 await InitSdk(channelId: "<YOUR_CHANNEL_ID>", hooks: hooks);
 ```
 
+### In-page surveys and embedded messages
+
+They show in a slot inside your layout. Register its handler, then target the slot in Screeb with `#screeb-embed-<name>`:
+
+```csharp
+builder.UseMauiApp<App>().UseScreeb();
+```
+
+```xml
+<!-- xmlns:screeb="clr-namespace:Screeb.Maui;assembly=Screeb.Maui" -->
+<!-- Full width, and as tall as the widget (0 when nothing shows). -->
+<screeb:ScreebEmbedView Name="home" />
+```
+
 ## API
 
 | Method | Description |
@@ -137,6 +151,8 @@ await InitSdk(channelId: "<YOUR_CHANNEL_ID>", hooks: hooks);
 The iOS SDK is distributed as a binary XCFramework (gitignored). Before building for iOS:
 
 1. Download the latest release from https://github.com/ScreebApp/sdk-ios-public/releases
-2. Extract `Screeb.xcframework` to `packages/sdk-maui/native/ios/Screeb.xcframework/`
+2. Extract `Screeb.xcframework` to `packages/sdk-maui/native/ios/Screeb.xcframework/` (a copy: a symlink gets packed as a link and the app fails to link)
+
+On the iOS 27 simulator, a Debug app killed at launch with "Code Signature Invalid" comes from the .NET iOS toolchain, which rewrites `libxamarin-dotnet-debug.dylib` without re-signing it when no signing identity is set: run `codesign -f -s - <app>/libxamarin-dotnet-debug.dylib` after the build.
 
 See [full documentation](https://developers.screeb.app/sdk-maui/install).

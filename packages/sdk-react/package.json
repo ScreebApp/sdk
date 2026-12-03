@@ -37,7 +37,7 @@
     "build:doc": "typedoc src/index.ts",
     "clean": "rm -Rf dist",
     "lint": "eslint .",
-    "test": "echo \"no unit tests yet\""
+    "test": "jest"
   },
   "dependencies": {
     "@screeb/sdk-browser": "^0.7.0"
@@ -53,13 +53,14 @@
     "eslint": "^8.51.0",
     "eslint-plugin-import": "^2.28.1",
     "eslint-plugin-jest": "^27.4.3",
-    "eslint-plugin-jsx-a11y": "^6.7.1",
     "eslint-plugin-prettier": "^5.0.1",
     "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
     "prettier": "^3.0.3",
     "react": ">=16.8.6",
     "react-dom": ">=16.8.6",
     "rollup": "^4.0.2",
+    "ts-jest": "^29.4.15",
     "typedoc": "^0.25.2",
     "typedoc-plugin-markdown": "^3.16.0"
   },

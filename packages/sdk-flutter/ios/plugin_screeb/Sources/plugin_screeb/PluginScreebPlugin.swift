@@ -11,18 +11,21 @@ public class PluginScreebPlugin: NSObject, FlutterPlugin {
     PluginScreebPlugin.channel = FlutterMethodChannel(name: "plugin_screeb", binaryMessenger: registrar.messenger())
     registrar.addMethodCallDelegate(instance, channel: PluginScreebPlugin.channel!)
     registrar.addApplicationDelegate(instance)
+    registrar.register(ScreebEmbedViewFactory(messenger: registrar.messenger()), withId: ScreebEmbedViewFactory.viewType)
   }
 
   public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
-    guard let args = call.arguments as? [Any] else { return }
+    // Out-of-range positions read as nil: a Dart caller sending fewer arguments gets an error, not a crash.
+    let args = call.arguments as? [Any] ?? []
+    func arg(_ index: Int) -> Any? { index < args.count ? args[index] : nil }
     switch call.method {
         case "initSdk":
-            if let channelId = args[0] as? String {
-                let userId: String? = args[1] as? String
-                let property: [String: Any?]? = args[2] as? [String: Any?]
-                let initOptions: [String: Any?]? = args[3] as? [String: Any?]
-                let hooks: [String: Any?]? = args[4] as? [String: Any?]
-                let language: String? = args[5] as? String
+            if let channelId = arg(0) as? String {
+                let userId: String? = arg(1) as? String
+                let property: [String: Any?]? = arg(2) as? [String: Any?]
+                let initOptions: [String: Any?]? = arg(3) as? [String: Any?]
+                let hooks: [String: Any?]? = arg(4) as? [String: Any?]
+                let language: String? = arg(5) as? String
                 let mapHooks = buildHooks(hooks)
                 let initOptionsDict: NSDictionary = NSDictionary(dictionary: (initOptions ?? [:]).compactMapValues { $0 })
                 let initOptionsFinal = InitOptions(dict: initOptionsDict)
@@ -32,62 +35,62 @@ public class PluginScreebPlugin: NSObject, FlutterPlugin {
                 result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
             }
         case "setIdentity":
-            if let userId = args[0] as? String{
-                let property: [String: Any?]? = args[1] as? [String: Any?]
+            if let userId = arg(0) as? String{
+                let property: [String: Any?]? = arg(1) as? [String: Any?]
                 Screeb.setIdentity(uniqueVisitorId: userId, visitorProperty: property ?? [:])
                 result(true)
             } else {
                 result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
             }
         case "setProperty":
-            if let property = args[0] as? [String: Any] {
+            if let property = arg(0) as? [String: Any] {
                 Screeb.visitorProperty(visitorProperty: property ?? [:])
                 result(true)
             } else {
                 result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
             }
         case "assignGroup":
-            if let groupName = args[1] as? String {
-                let groupType: String? = args[0] as? String;
-                let property: [String: Any?]? = args[2] as? [String: Any?]
+            if let groupName = arg(1) as? String {
+                let groupType: String? = arg(0) as? String;
+                let property: [String: Any?]? = arg(2) as? [String: Any?]
                 Screeb.assignGroup(type: groupType, name: groupName, properties: property ?? [:])
                 result(true)
             } else {
                 result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
             }
         case "unassignGroup":
-            if let groupName = args[1] as? String {
-                let groupType: String? = args[0] as? String;
-                let property: [String: Any?]? = args[2] as? [String: Any?]
+            if let groupName = arg(1) as? String {
+                let groupType: String? = arg(0) as? String;
+                let property: [String: Any?]? = arg(2) as? [String: Any?]
                 Screeb.unassignGroup(type: groupType, name: groupName, properties: property ?? [:])
                 result(true)
             } else {
                 result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
             }
         case "trackEvent":
-            if let eventId = args[0] as? String {
-                let property: [String: Any?]? = args[1] as? [String: Any?]
+            if let eventId = arg(0) as? String {
+                let property: [String: Any?]? = arg(1) as? [String: Any?]
                 Screeb.trackEvent(name: eventId, trackingEventProperties: property ?? [:])
                 result(true)
             } else {
                 result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
             }
         case "trackScreen":
-            if let screen = args[0] as? String {
-                let property: [String: Any?]? = args[1] as? [String: Any?]
+            if let screen = arg(0) as? String {
+                let property: [String: Any?]? = arg(1) as? [String: Any?]
                 Screeb.trackScreen(name: screen, trackingEventProperties: property ?? [:])
                 result(true)
             } else {
                 result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
             }
         case "startSurvey":
-            if let surveyId = args[0] as? String {
-                let allowMultipleResponses: Bool = (args[1] as? Bool) ?? true
-                let hiddenFields: [String: Any?]? = args[2] as? [String: Any?]
-                let ignoreSurveyStatus: Bool = (args[3] as? Bool) ?? true
-                let hooks: [String: Any?]? = args[4] as? [String: Any?]
-                let language: String? = args[5] as? String
-                let distributionId: String? = args[6] as? String
+            if let surveyId = arg(0) as? String {
+                let allowMultipleResponses: Bool = (arg(1) as? Bool) ?? true
+                let hiddenFields: [String: Any?]? = arg(2) as? [String: Any?]
+                let ignoreSurveyStatus: Bool = (arg(3) as? Bool) ?? true
+                let hooks: [String: Any?]? = arg(4) as? [String: Any?]
+                let language: String? = arg(5) as? String
+                let distributionId: String? = arg(6) as? String
                 let mapHooks = buildHooks(hooks)
                 Screeb.startSurvey(
                     surveyId: surveyId,
@@ -103,13 +106,13 @@ public class PluginScreebPlugin: NSObject, FlutterPlugin {
                 result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
             }
         case "startMessage":
-            if let messageId = args[0] as? String {
-                let allowMultipleResponses: Bool = (args[1] as? Bool) ?? true
-                let hiddenFields: [String: Any?]? = args[2] as? [String: Any?]
-                let ignoreMessageStatus: Bool = (args[3] as? Bool) ?? true
-                let hooks: [String: Any?]? = args[4] as? [String: Any?]
-                let language: String? = args[5] as? String
-                let distributionId: String? = args[6] as? String
+            if let messageId = arg(0) as? String {
+                let allowMultipleResponses: Bool = (arg(1) as? Bool) ?? true
+                let hiddenFields: [String: Any?]? = arg(2) as? [String: Any?]
+                let ignoreMessageStatus: Bool = (arg(3) as? Bool) ?? true
+                let hooks: [String: Any?]? = arg(4) as? [String: Any?]
+                let language: String? = arg(5) as? String
+                let distributionId: String? = arg(6) as? String
                 let mapHooks = buildHooks(hooks)
                 Screeb.startMessage(
                     messageId: messageId,
@@ -128,11 +131,11 @@ public class PluginScreebPlugin: NSObject, FlutterPlugin {
             Screeb.closeSdk()
             result(true)
         case "closeSurvey":
-            let surveyId: String? = args[0] as? String
+            let surveyId: String? = arg(0) as? String
             Screeb.closeSurvey(surveyId: surveyId)
             result(true)
         case "closeMessage":
-            let messageId: String? = args[0] as? String
+            let messageId: String? = arg(0) as? String
             Screeb.closeMessage(messageId: messageId)
             result(true)
         case "sessionReplayStart":
@@ -145,34 +148,41 @@ public class PluginScreebPlugin: NSObject, FlutterPlugin {
             Screeb.resetIdentity()
             result(true)
         case "setAnonymousId":
-            if let anonymousId = args[0] as? String {
+            if let anonymousId = arg(0) as? String {
                 Screeb.setAnonymousId(anonymousId: anonymousId)
                 result(true)
             } else {
                 result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
             }
         case "getIdentity":
+            // The SDK answers on a background queue; Flutter replies belong to the platform thread.
             Screeb.getIdentity { identity, error in
-                if let error = error {
-                    result(FlutterError(code: "GET_IDENTITY_ERROR", message: error.localizedDescription, details: nil))
-                } else {
-                    result(identity)
+                DispatchQueue.main.async {
+                    if let error = error {
+                        result(FlutterError(code: "GET_IDENTITY_ERROR", message: error.localizedDescription, details: nil))
+                    } else {
+                        result(identity)
+                    }
                 }
             }
         case "debug":
             Screeb.debug { debugInfo, error in
-                if let error = error {
-                    result(FlutterError(code: "DEBUG_ERROR", message: error.localizedDescription, details: nil))
-                } else {
-                    result(debugInfo)
+                DispatchQueue.main.async {
+                    if let error = error {
+                        result(FlutterError(code: "DEBUG_ERROR", message: error.localizedDescription, details: nil))
+                    } else {
+                        result(debugInfo)
+                    }
                 }
             }
         case "debugTargeting":
             Screeb.debugTargeting { debugInfo, error in
-                if let error = error {
-                    result(FlutterError(code: "DEBUG_TARGETING_ERROR", message: error.localizedDescription, details: nil))
-                } else {
-                    result(debugInfo)
+                DispatchQueue.main.async {
+                    if let error = error {
+                        result(FlutterError(code: "DEBUG_TARGETING_ERROR", message: error.localizedDescription, details: nil))
+                    } else {
+                        result(debugInfo)
+                    }
                 }
             }
         default:

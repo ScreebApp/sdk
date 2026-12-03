@@ -157,3 +157,14 @@ interface InitOptions
     [Export("disableMirror")]
     bool DisableMirror { get; set; }
 }
+
+[DisableDefaultCtor]
+[BaseType(typeof(UIView))]
+interface ScreebEmbedView
+{
+    [Export("initWithName:")]
+    NativeHandle Constructor(string name);
+
+    [Export("name")]
+    string Name { get; set; }
+}
