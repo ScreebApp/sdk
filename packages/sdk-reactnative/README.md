@@ -108,7 +108,7 @@ Re-run `prebuild` whenever native configuration changes. Use `npm run prebuild -
 
 ## Changelog
 
-[See here.](https://www.notion.so/screeb/ReactNative-SDK-30e8dc27fa7a4dea979084d83e5140c3)
+[See here.](https://developers.screeb.app/sdk-react-native/changelog)
 
 ## Support
 
