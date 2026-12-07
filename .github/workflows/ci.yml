@@ -64,6 +64,9 @@ jobs:
       - run: cd packages/sdk-flutter && flutter pub get
       - run: cd packages/sdk-flutter && flutter analyze
       - run: cd packages/sdk-flutter && flutter test
+      # The plugin's Android unit tests run through the example app, which generates the Gradle wrapper.
+      - run: cd examples/example-flutter && flutter pub get && flutter build apk --config-only
+      - run: cd examples/example-flutter/android && ./gradlew :plugin_screeb:testDebugUnitTest --no-daemon
 
   maui-android:
     name: .NET MAUI Android SDK
