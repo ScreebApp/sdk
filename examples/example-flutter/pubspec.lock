@@ -60,7 +60,7 @@ packages:
       path: "../../packages/sdk-flutter"
       relative: true
     source: path
-    version: "4.5.0"
+    version: "5.0.0"
   sky_engine:
     dependency: transitive
     description: flutter

@@ -123,6 +123,13 @@ run("xcodebuild", [
 ], sdkIosPath);
 
 removeFilesMatching(output, (file) => file.endsWith(".abi.json"));
+// -create-xcframework drops the binary swiftmodules and the line above the .abi.json files, both
+// sealed by the archive signature: re-sign each slice so the framework verifies.
+for (const slice of readdirSync(output, { withFileTypes: true })) {
+  if (slice.isDirectory()) {
+    run("codesign", ["--force", "--sign", "-", resolve(output, slice.name, "Screeb.framework")], root);
+  }
+}
 
 // The archives/DerivedData workdir weighs ~200MB per run — never leave it behind.
 rmSync(workDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });

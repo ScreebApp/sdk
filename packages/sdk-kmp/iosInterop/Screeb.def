@@ -1,3 +1,5 @@
 language = Objective-C
-headers = Screeb/Screeb-Swift.h
+headers = UIKit/UIKit.h Screeb/Screeb-Swift.h
+headerFilter = Screeb/*
 package = app.screeb.sdk.ios.cinterop
+compilerOpts = -iframeworkwithsysroot /System/Library/SubFrameworks

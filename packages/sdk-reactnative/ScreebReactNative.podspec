@@ -19,7 +19,11 @@ Pod::Spec.new do |s|
   if ENV["SCREEB_USE_LOCAL_SDK"] == "true"
     s.dependency "Screeb"
   else
-    s.dependency "Screeb", '~> 5.0.0'
+    # CocoaPods trunk takes no new versions: the package carries the iOS SDK it is released with.
+    unless File.directory?(File.join(__dir__, "native/ios/Screeb.xcframework"))
+      raise "native/ios/Screeb.xcframework is missing: run `npm run fetch-ios-sdk --workspace=@screeb/react-native`."
+    end
+    s.vendored_frameworks = "native/ios/Screeb.xcframework"
   end
   s.dependency "React-Core"
   install_modules_dependencies(s)

@@ -2,27 +2,28 @@
 
 package app.screeb.sdk.kmp
 
+import app.screeb.sdk.ios.cinterop.ScreebEmbedView as NativeScreebEmbedView
 import app.screeb.sdk.ios.cinterop.ScreebView as NativeScreebView
-import kotlinx.cinterop.interpretObjCPointerOrNull
-import kotlinx.cinterop.objcPtr
-import objcnames.classes.UIView as NativeUIView
 import platform.UIKit.UIView
 
 fun UIView.screebId(id: String): UIView {
-    NativeScreebView.screebId(toNativeUIView(), id = id)
+    NativeScreebView.screebId(this, id = id)
     return this
 }
 
 fun UIView.screebMaskText(): UIView {
-    NativeScreebView.screebMaskText(toNativeUIView())
+    NativeScreebView.screebMaskText(this)
     return this
 }
 
 fun UIView.screebNoCapture(): UIView {
-    NativeScreebView.screebNoCapture(toNativeUIView())
+    NativeScreebView.screebNoCapture(this)
     return this
 }
 
-private fun UIView.toNativeUIView(): NativeUIView =
-    interpretObjCPointerOrNull<NativeUIView>(objcPtr())
-        ?: error("Unable to bridge UIKit.UIView to Screeb UIView")
+/**
+ * A slot where Screeb shows in-page surveys and embedded messages, inside your layout.
+ * It takes the width its container gives it and the height of the widget, 0 when nothing shows.
+ * [name]: letters, digits, `-` and `_`. Target it in Screeb with `#screeb-embed-<name>`.
+ */
+fun ScreebEmbedView(name: String): UIView = NativeScreebEmbedView(name = name)

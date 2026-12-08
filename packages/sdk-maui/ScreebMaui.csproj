@@ -37,6 +37,7 @@
     <Compile Include="Platforms/Android/Screeb.Android.cs" />
     <Compile Include="Platforms/Android/HooksAndroid.cs" />
     <Compile Include="Platforms/Android/ScreebView.Android.cs" />
+    <Compile Include="Platforms/Android/ScreebEmbedView.Android.cs" />
   </ItemGroup>
 
   <!-- iOS: activate bgen binding generation -->
@@ -52,6 +53,7 @@
     <Compile Include="Platforms/iOS/Screeb.iOS.cs" />
     <Compile Include="Platforms/iOS/HooksIOS.cs" />
     <Compile Include="Platforms/iOS/ScreebView.iOS.cs" />
+    <Compile Include="Platforms/iOS/ScreebEmbedView.iOS.cs" />
   </ItemGroup>
 
   <!-- Android native binding -->
@@ -60,14 +62,14 @@
     <AndroidMavenLibrary
       Condition="'$(SCREEB_USE_LOCAL_SDK)' != 'true'"
       Include="app.screeb.sdk:survey"
-      Version="5.0.0"
+      Version="5.1.0"
       Bind="true" />
     <!-- Local dev binding (SCREEB_USE_LOCAL_SDK=true): bind the aar published to ~/.m2 via
          `./gradlew :sdk:publishReleasePublicationToMavenLocal` in sdk-android. Binding the local
          aar directly (not AndroidMavenLibrary) skips the Maven Java-dependency verification. -->
     <AndroidLibrary
       Condition="'$(SCREEB_USE_LOCAL_SDK)' == 'true'"
-      Include="$(HOME)/.m2/repository/app/screeb/sdk/survey/5.0.0/survey-5.0.0.aar"
+      Include="$(HOME)/.m2/repository/app/screeb/sdk/survey/5.1.0/survey-5.1.0.aar"
       Bind="true" />
     <!-- Strips R8-obfuscated (a/b/c) + internal-only nodes from the generated survey binding -->
     <TransformFile Include="Transforms/AndroidMetadata.xml" />

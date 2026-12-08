@@ -4,8 +4,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 plugins {
     kotlin("multiplatform") version "2.4.21"
     id("com.android.kotlin.multiplatform.library") version "9.5.2"
-    id("maven-publish")
-    id("signing")
+    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
     id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
 }
 
@@ -119,36 +118,58 @@ tasks.configureEach {
 
 // ---- Publishing ----
 
-val javadocJar = tasks.register<Jar>("javadocJar") {
-    archiveClassifier.set("javadoc")
-}
+// Every module (sdk-kmp, sdk-kmp-compose) publishes with the same POM, javadoc jar and signing.
+allprojects {
+    apply(plugin = "maven-publish")
+    apply(plugin = "signing")
 
-publishing {
-    publications.withType<MavenPublication> {
-        artifact(javadocJar)
-        pom {
-            name.set(project.property("POM_NAME") as String)
-            description.set(project.property("POM_DESCRIPTION") as String)
-            url.set(project.property("POM_URL") as String)
-            licenses {
-                license {
-                    name.set(project.property("POM_LICENCE_NAME") as String)
-                    url.set(project.property("POM_LICENCE_URL") as String)
+    val javadocJar = tasks.register<Jar>("javadocJar") {
+        archiveClassifier.set("javadoc")
+    }
+
+    extensions.configure<PublishingExtension> {
+        publications.withType<MavenPublication> {
+            artifact(javadocJar)
+            pom {
+                name.set(property("POM_NAME") as String)
+                description.set(property("POM_DESCRIPTION") as String)
+                url.set(property("POM_URL") as String)
+                licenses {
+                    license {
+                        name.set(property("POM_LICENCE_NAME") as String)
+                        url.set(property("POM_LICENCE_URL") as String)
+                    }
                 }
-            }
-            developers {
-                developer {
-                    id.set(project.property("POM_DEVELOPER_ID") as String)
-                    name.set(project.property("POM_DEVELOPER_NAME") as String)
-                    url.set(project.property("POM_DEVELOPER_URL") as String)
+                developers {
+                    developer {
+                        id.set(property("POM_DEVELOPER_ID") as String)
+                        name.set(property("POM_DEVELOPER_NAME") as String)
+                        url.set(property("POM_DEVELOPER_URL") as String)
+                    }
                 }
-            }
-            scm {
-                url.set(project.property("POM_SCM_URL") as String)
-                connection.set(project.property("POM_SCM_CONNECTION") as String)
-                developerConnection.set(project.property("POM_SCM_DEV_CONNECTION") as String)
+                scm {
+                    url.set(property("POM_SCM_URL") as String)
+                    connection.set(property("POM_SCM_CONNECTION") as String)
+                    developerConnection.set(property("POM_SCM_DEV_CONNECTION") as String)
+                }
             }
         }
+    }
+
+    extensions.configure<SigningExtension> {
+        val gpgKey = System.getenv("GPG_KEY")
+        val gpgKeyId = System.getenv("GPG_KEY_ID")
+        val gpgPassword = System.getenv("GPG_PASSWORD")
+        if (gpgKey != null && gpgKeyId != null && gpgPassword != null) {
+            useInMemoryPgpKeys(gpgKeyId, gpgKey, gpgPassword)
+            sign(extensions.getByType<PublishingExtension>().publications)
+        }
+    }
+
+    // The shared javadoc jar is signed once per publication into the same .asc:
+    // every publish task must wait for all sign tasks or Gradle fails validation.
+    tasks.withType<AbstractPublishToMaven>().configureEach {
+        dependsOn(tasks.withType<Sign>())
     }
 }
 
@@ -162,20 +183,4 @@ nexusPublishing {
             password.set(System.getenv("OSSRH_PASSWORD"))
         }
     }
-}
-
-signing {
-    val gpgKey = System.getenv("GPG_KEY")
-    val gpgKeyId = System.getenv("GPG_KEY_ID")
-    val gpgPassword = System.getenv("GPG_PASSWORD")
-    if (gpgKey != null && gpgKeyId != null && gpgPassword != null) {
-        useInMemoryPgpKeys(gpgKeyId, gpgKey, gpgPassword)
-        sign(publishing.publications)
-    }
-}
-
-// The shared javadoc jar is signed once per publication into the same .asc:
-// every publish task must wait for all sign tasks or Gradle fails validation.
-tasks.withType<AbstractPublishToMaven>().configureEach {
-    dependsOn(tasks.withType<Sign>())
 }

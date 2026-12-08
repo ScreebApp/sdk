@@ -19,9 +19,6 @@
   <a href="https://www.npmjs.com/package/@screeb/react-native" alt="version">
     <img alt="npm screeb/react-native" src="https://img.shields.io/npm/v/@screeb/react-native">
   </a>
-  <a href="https://cocoapods.org/pods/Screeb" alt="CocoaPods">
-    <img src="https://img.shields.io/cocoapods/v/Screeb.svg?style=flat" alt="Cocoapods">
-  </a>
   <a href="https://search.maven.org/search?q=g:%22app.screeb.sdk%22%20AND%20a:%22survey%22" alt="Maven Central">
     <img src="https://img.shields.io/maven-central/v/app.screeb.sdk/survey.svg?label=Maven%20Central" alt="Maven Central">
   </a>
@@ -43,7 +40,7 @@ npm install @screeb/react-native --save
 yarn add @screeb/react-native
 ```
 
-For iOS, also run:
+For iOS, also run the command below. The package carries the Screeb iOS SDK, so CocoaPods fetches nothing else.
 
 ```bash
 cd ios && pod install
@@ -69,12 +66,21 @@ setIdentity("<user-id>", {
 });
 ```
 
+In-page surveys and embedded messages show in a slot inside your layout. Target it in Screeb with `#screeb-embed-<name>`:
+
+```tsx
+import { ScreebEmbedView } from '@screeb/react-native';
+
+// Full width, and as tall as the widget (0 when nothing shows).
+<ScreebEmbedView name="home" />
+```
+
 ### Dark mode
 
 Surveys and messages follow the app's appearance by default (`"auto"`). Force a scheme with the
 `colorScheme` init option (`"light"`, `"dark"` or `"auto"`) and change it at runtime with
 `setColorScheme`; `"auto"` follows the app again. A theme without dark values always renders light.
-Requires the native Screeb SDK releases with dark mode support (iOS and Android, pending).
+Requires the native Screeb SDKs 5.0.0 or later.
 
 ```ts
 import { initSdk, setColorScheme } from '@screeb/react-native';

@@ -51,7 +51,8 @@ const callScreebCommand: ScreebFunction = (...args) => {
  */
 export const load = (options: ScreebOptions = {}) =>
   new Promise<undefined>((resolve, reject) => {
-    _window = options.window ?? window;
+    const w: NonNullable<typeof _window> = options.window ?? window;
+    _window = w;
 
     const scriptElement = document.createElement("script");
 
@@ -62,36 +63,24 @@ export const load = (options: ScreebOptions = {}) =>
     scriptElement.addEventListener("error", reject);
 
     if (options.platform || options.endpoints) {
-      _window["ScreebConfig"] = {
+      w.ScreebConfig = {
         ...(options.platform ? { platform: options.platform } : {}),
         ...(options.endpoints ? { endpoints: options.endpoints } : {}),
       };
     }
 
-    _window.$screeb =
-      _window.$screeb ??
-      function (...args) {
-        return new Promise((a, b) => {
-          if (_window?.$screeb) {
-            return (_window.$screeb.q = _window.$screeb.q ?? []).push({
-              args,
-              ko: b,
-              ok: a,
-              v: 1,
-            });
-          }
-          return 0;
-        });
-      };
+    // The tag replaces this stub on boot and drains its queue.
+    w.$screeb ??= (...args) =>
+      new Promise((ok, ko) => {
+        ((w.$screeb as ScreebObject).q ??= []).push({ args, ko, ok, v: 1 });
+      });
 
-    _window.document.head.appendChild(scriptElement);
+    w.document.head.appendChild(scriptElement);
 
-    const context = {
+    callScreebCommand("client.internal.web", {
       secondary_sdk_name: options.sdkName ?? "sdk-browser",
       secondary_sdk_version: options.sdkVersion ?? CONSTANTS.version,
-    };
-
-    callScreebCommand("client.internal.web", context);
+    });
   });
 
 /**
@@ -163,12 +152,15 @@ export const init = (
 
   if (userId || userProperties) {
     identityObject = {
-      hooks: hooks,
       identity: {
         id: userId,
         properties: userProperties,
       },
     };
+  }
+
+  if (hooks) {
+    identityObject = { ...identityObject, hooks };
   }
 
   if (language) {

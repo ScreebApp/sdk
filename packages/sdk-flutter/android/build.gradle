@@ -34,7 +34,7 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile).configureEach
 }
 
 dependencies {
-    api "app.screeb.sdk:survey:5.0.0"
+    api "app.screeb.sdk:survey:5.1.0"
 
     testImplementation "junit:junit:4.13.2"
     testImplementation "io.mockk:mockk:1.14.13"

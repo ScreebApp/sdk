@@ -27,7 +27,8 @@ if (providers.gradleProperty("SCREEB_USE_LOCAL_SDK").orElse(providers.environmen
 
 includeBuild("../../packages/sdk-kmp") {
     dependencySubstitution {
-        substitute(module("app.screeb.sdk.kmp:screeb-kmp")).using(project(":"))
+        substitute(module("app.screeb.sdk.kmp:sdk-kmp")).using(project(":"))
+        substitute(module("app.screeb.sdk.kmp:sdk-kmp-compose")).using(project(":sdk-kmp-compose"))
     }
 }
 

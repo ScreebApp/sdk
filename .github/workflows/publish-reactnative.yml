@@ -26,4 +26,8 @@ jobs:
       - run: npm install -g npm@latest
       - run: npm ci --ignore-scripts
       - run: npm run build
+      - name: Download the Screeb iOS XCFramework the package carries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run fetch-ios-sdk --workspace=@screeb/react-native
       - run: npm publish --workspace=packages/sdk-reactnative --access public --provenance

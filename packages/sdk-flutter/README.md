@@ -19,9 +19,6 @@
   <a href="https://pub.dev/packages/plugin_screeb" alt="version">
     <img src="https://img.shields.io/pub/v/plugin_screeb" alt="Pub: plugin_screeb">
   </a>
-  <a href="https://cocoapods.org/pods/Screeb" alt="CocoaPods">
-    <img src="https://img.shields.io/cocoapods/v/Screeb.svg?style=flat" alt="Cocoapods">
-  </a>
   <a href="https://search.maven.org/search?q=g:%22app.screeb.sdk%22%20AND%20a:%22survey%22" alt="Maven Central">
     <img src="https://img.shields.io/maven-central/v/app.screeb.sdk/survey.svg?label=Maven%20Central" alt="Maven Central">
   </a>
@@ -46,7 +43,11 @@ Then run:
 flutter pub get
 ```
 
-On iOS, `plugin_screeb` supports both CocoaPods and Swift Package Manager — Flutter picks whichever your app project uses, no extra configuration needed.
+On iOS, `plugin_screeb` pulls the Screeb iOS SDK with Swift Package Manager (CocoaPods trunk takes no new versions). Turn it on once, with Flutter 3.24 or later:
+
+```bash
+flutter config --enable-swift-package-manager
+```
 
 ## Usage
 
@@ -68,12 +69,19 @@ PluginScreeb.setIdentity("<user-id>", properties: {
 });
 ```
 
+In-page surveys and embedded messages show in a slot inside your layout. Target it in Screeb with `#screeb-embed-<name>`:
+
+```dart
+// Full width, and as tall as the widget (0 when nothing shows).
+const ScreebEmbedView(name: 'home')
+```
+
 ### Dark mode
 
 Surveys and messages follow the app's appearance by default (`"auto"`). Force a scheme with the
 `colorScheme` key of `initOptions` (`"light"`, `"dark"` or `"auto"`) and change it at runtime with
 `setColorScheme`; `"auto"` follows the app again. A theme without dark values always renders light.
-Requires the native Screeb SDK releases with dark mode support (iOS and Android, pending).
+Requires the native Screeb SDKs 5.0.0 or later.
 
 ```dart
 PluginScreeb.initSdk("<channel-id>", initOptions: {"colorScheme": "dark"});

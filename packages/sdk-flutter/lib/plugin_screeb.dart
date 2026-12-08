@@ -301,6 +301,91 @@ class PluginScreeb {
   }
 }
 
+/// A slot where Screeb shows in-page surveys and embedded messages, inside your layout.
+///
+/// It takes the width its parent gives it and the height of the widget, 0 when nothing shows.
+/// A parent that forces a height (a fit-to-parent widget) wins over the widget's height.
+class ScreebEmbedView extends StatefulWidget {
+  const ScreebEmbedView({super.key, required this.name});
+
+  /// Slot name: letters, digits, `-` and `_`. Target it in Screeb with `#screeb-embed-<name>`.
+  final String name;
+
+  @override
+  State<ScreebEmbedView> createState() => _ScreebEmbedViewState();
+}
+
+class _ScreebEmbedViewState extends State<ScreebEmbedView> {
+  static const _viewType = 'plugin_screeb/embed';
+
+  double _height = 0;
+  MethodChannel? _channel;
+
+  void _onPlatformViewCreated(int id) {
+    _channel = MethodChannel('plugin_screeb/embed_$id')
+      ..setMethodCallHandler((call) async {
+        if (call.method == 'height' && mounted) {
+          setState(() => _height = (call.arguments as num).toDouble());
+        }
+      });
+  }
+
+  @override
+  void dispose() {
+    _channel?.setMethodCallHandler(null);
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant ScreebEmbedView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.name != widget.name) {
+      _channel?.setMethodCallHandler(null);
+      _channel = null;
+      _height = 0;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget view;
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        view = AndroidView(
+          key: ValueKey(widget.name),
+          viewType: _viewType,
+          creationParams: widget.name,
+          creationParamsCodec: const StandardMessageCodec(),
+          onPlatformViewCreated: _onPlatformViewCreated,
+        );
+      case TargetPlatform.iOS:
+        view = UiKitView(
+          key: ValueKey(widget.name),
+          viewType: _viewType,
+          creationParams: widget.name,
+          creationParamsCodec: const StandardMessageCodec(),
+          onPlatformViewCreated: _onPlatformViewCreated,
+        );
+      case TargetPlatform.fuchsia:
+      case TargetPlatform.linux:
+      case TargetPlatform.macOS:
+      case TargetPlatform.windows:
+        return const SizedBox.shrink();
+    }
+    // Android creates a platform view only once it has a non-empty size: until the slot reports a
+    // height, the view gets 1 pixel that overflows a 0-height box.
+    return ConstrainedBox(
+      constraints: BoxConstraints.tightFor(height: _height),
+      child: OverflowBox(
+        alignment: Alignment.topCenter,
+        minHeight: _height == 0 ? 1 : null,
+        maxHeight: _height == 0 ? 1 : null,
+        child: view,
+      ),
+    );
+  }
+}
+
 /// Marks [child] as sensitive in Screeb session replay.
 ///
 /// The underlying native SDK masks the view instead of recording its content.

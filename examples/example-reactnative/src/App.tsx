@@ -1,6 +1,13 @@
 import * as Screeb from "@screeb/react-native";
 import { useEffect, useState } from "react";
-import { Button, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+	Button,
+	FlatList,
+	ScrollView,
+	StyleSheet,
+	Text,
+	View,
+} from "react-native";
 
 const initScreeb = async () => {
 	Screeb.initSdk(
@@ -29,6 +36,7 @@ const initScreeb = async () => {
 
 export default function App() {
 	const [output, setOutput] = useState<string>("");
+	const [showEmbedList, setShowEmbedList] = useState(false);
 
 	useEffect(() => {
 		initScreeb();
@@ -48,6 +56,25 @@ export default function App() {
 		const result = await Screeb.getIdentity();
 		setOutput(JSON.stringify(result, null, 2));
 	};
+
+	if (showEmbedList) {
+		return (
+			<FlatList
+				data={EMBED_LIST_ROWS}
+				keyExtractor={(row) => String(row)}
+				ListHeaderComponent={
+					<Button title="Back" onPress={() => setShowEmbedList(false)} />
+				}
+				renderItem={({ item }) =>
+					item === EMBED_LIST_SLOT_ROW ? (
+						<Screeb.ScreebEmbedView name="inpage" />
+					) : (
+						<Text style={styles.row}>Row {item}</Text>
+					)
+				}
+			/>
+		);
+	}
 
 	return (
 		<ScrollView>
@@ -182,10 +209,18 @@ export default function App() {
 				<Button title="Close SDK" onPress={() => Screeb.closeSdk()} />
 				<View style={styles.space} />
 				<Text style={styles.output}>{output}</Text>
+				<View style={styles.space} />
+				<Button title="Embed list" onPress={() => setShowEmbedList(true)} />
+				<View style={styles.space} />
+				<Screeb.ScreebEmbedView name="inpage" style={styles.embed} />
 			</View>
 		</ScrollView>
 	);
 }
+
+// A slot in a list row, below the first screen.
+const EMBED_LIST_ROWS = Array.from({ length: 40 }, (_, index) => index);
+const EMBED_LIST_SLOT_ROW = 12;
 
 const styles = StyleSheet.create({
 	container: {
@@ -212,6 +247,13 @@ const styles = StyleSheet.create({
 	space: {
 		width: 20,
 		height: 20,
+	},
+	embed: {
+		alignSelf: "stretch",
+	},
+	row: {
+		padding: 16,
+		fontSize: 16,
 	},
 	output: {
 		width: "90%",
