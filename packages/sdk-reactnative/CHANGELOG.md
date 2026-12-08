@@ -2,6 +2,28 @@
 
 All notable changes to Screeb React Native SDK (`sdk-reactnative`).
 
+## v5.1.0 — 2026-12-08
+
+### 🚀 New features
+
+- **`ScreebEmbedView`**: a new component that shows in-page surveys and embedded messages inside your layout. Give it a `name` and target it in Screeb with `#screeb-embed-<name>`. It takes the full width and sizes its height to the widget (0 when nothing is showing). A height set in `style` takes precedence, for fit-to-parent widgets. (#33)
+- **Dark mode support**: surveys and messages follow the app's appearance by default (`"auto"`). Force a scheme with the new `colorScheme` init option (`"light"`, `"dark"` or `"auto"`), and change it at runtime with the new `setColorScheme` function. `"auto"` goes back to following the app.
+
+### ⚡ Improvements
+
+- Now bundles the native Screeb iOS SDK 5.1.0 and Android SDK 5.1.0.
+- The iOS SDK now ships inside the npm package, so `pod install` no longer fetches it separately from CocoaPods.
+
+### 📱 Native SDK versions
+
+- 🤖 Android SDK version 5.1.0: [Release Notes](https://developers.screeb.app/sdk-android/changelog)
+- 🍎 iOS SDK version 5.1.0: [Release Notes](https://developers.screeb.app/sdk-ios/changelog)
+
+### 📱 Native SDK versions
+
+- 🤖 Android SDK version 5.1.0: [Release Notes](https://developers.screeb.app/sdk-android/changelog)
+- 🍎 iOS SDK version 5.1.0: [Release Notes](https://developers.screeb.app/sdk-ios/changelog)
+
 ## v5.0.0 — 2026-11-25
 
 ### ⚡ Improvements
