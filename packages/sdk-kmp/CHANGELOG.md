@@ -2,6 +2,23 @@
 
 All notable changes to Screeb Kotlin Multiplatform SDK (`sdk-kmp`).
 
+## v5.1.0 — 2026-12-08
+
+### 🚀 New features
+
+- Added `ScreebEmbedView`, a native slot (an Android `View` or an iOS `UIView`) where Screeb shows in-page surveys and embedded messages inside your layout. It sizes itself to the widget and collapses to zero height when nothing is displayed (#33).
+- Added a `ScreebEmbed` composable in a new `sdk-kmp-compose` artifact for Compose Multiplatform apps. Apps without Compose don't need to pull in Compose dependencies.
+- Added dark mode support: surveys and messages follow the app's appearance by default. Force a scheme with the new `colorScheme` init option (`"light"`, `"dark"` or `"auto"`), or change it at runtime with `Screeb.setColorScheme()`.
+
+### ⚡ Improvements
+
+- Updated the bundled native SDKs to Android 5.1.0 and iOS 5.1.0.
+
+### 📱 Native SDK versions
+
+- 🤖 Android SDK version 5.1.0: [Release Notes](https://developers.screeb.app/sdk-android/changelog)
+- 🍎 iOS SDK version 5.1.0: [Release Notes](https://developers.screeb.app/sdk-ios/changelog)
+
 ## v5.0.0 — 2026-11-25
 
 ### ⚡ Improvements
