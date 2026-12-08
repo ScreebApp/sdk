@@ -2,6 +2,23 @@
 
 All notable changes to Screeb .NET MAUI SDK (`sdk-maui`).
 
+## v5.1.0 — 2026-12-08
+
+### 🚀 New features
+
+- Added `ScreebEmbedView`, a slot you place in your MAUI layout where Screeb shows in-page surveys and embedded messages. It takes the width of its parent and the height of the widget (0 when nothing shows). Register it with `UseScreeb()` on your app builder and target it in Screeb with `#screeb-embed-<name>` (Android and iOS).
+- Added a `ColorScheme` init option and a `SetColorScheme(scheme)` method to force the survey color scheme to `"light"`, `"dark"` or `"auto"` (follow the app). `SetColorScheme` overrides the init option.
+
+### ⚡ Improvements
+
+- Now built on the native Screeb SDKs for Android 5.1.0 and iOS 5.1.0.
+- The README now documents a workaround for the iOS 27 simulator "Code Signature Invalid" launch error on Debug builds.
+
+### 📱 Native SDK versions
+
+- 🤖 Android SDK version 5.1.0: [Release Notes](https://developers.screeb.app/sdk-android/changelog)
+- 🍎 iOS SDK version 5.1.0: [Release Notes](https://developers.screeb.app/sdk-ios/changelog)
+
 ## v5.0.0 — 2026-11-25
 
 ### ⚡ Improvements
