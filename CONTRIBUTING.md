@@ -89,16 +89,14 @@ We use [Conventional Commits](https://www.conventionalcommits.org/):
 
 ## Releasing
 
-Each package is released independently. Releases are triggered by pushing a git tag:
+Each package is released independently.
 
 ```bash
-# JS packages — use Lerna
+# JS packages: use Lerna
 npm run version
-
-# Flutter
-# 1. Bump version in packages/sdk-flutter/pubspec.yaml
-git tag sdk-flutter/vX.Y.Z && git push --tags
-
-# MAUI (NuGet)
-git tag sdk-maui/v0.1.0 && git push --tags
 ```
+
+Flutter, React Native, KMP and MAUI publish from a GitHub release: a release tagged
+`sdk-flutter/vX.Y.Z`, `@screeb/react-native@X.Y.Z`, `sdk-kmp/vX.Y.Z` or `sdk-maui/vX.Y.Z`
+triggers its package workflow when it is published. Pushing a tag alone does nothing. Bump the
+version, draft the release with that tag, review the notes, then publish it.
