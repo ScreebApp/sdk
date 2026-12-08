@@ -17,6 +17,7 @@
     "lib",
     "android",
     "ios",
+    "native/ios/Screeb.xcframework",
     "cpp",
     "*.podspec",
     "react-native.config.js",
@@ -40,7 +41,8 @@
     "clean": "del-cli --force android/build ../../examples/example-reactnative/android/build ../../examples/example-reactnative/ios/build ../../examples/example-expo/android ../../examples/example-expo/ios lib",
     "prepare": "bob build",
     "release": "release-it --only-version",
-    "test": "jest"
+    "test": "jest",
+    "fetch-ios-sdk": "../../scripts/fetch-ios-sdk.sh native/ios"
   },
   "keywords": [
     "react-native",

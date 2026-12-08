@@ -19,9 +19,6 @@
   <a href="https://www.npmjs.com/package/@screeb/react-native" alt="version">
     <img alt="npm screeb/react-native" src="https://img.shields.io/npm/v/@screeb/react-native">
   </a>
-  <a href="https://cocoapods.org/pods/Screeb" alt="CocoaPods">
-    <img src="https://img.shields.io/cocoapods/v/Screeb.svg?style=flat" alt="Cocoapods">
-  </a>
   <a href="https://search.maven.org/search?q=g:%22app.screeb.sdk%22%20AND%20a:%22survey%22" alt="Maven Central">
     <img src="https://img.shields.io/maven-central/v/app.screeb.sdk/survey.svg?label=Maven%20Central" alt="Maven Central">
   </a>
@@ -43,7 +40,7 @@ npm install @screeb/react-native --save
 yarn add @screeb/react-native
 ```
 
-For iOS, also run:
+For iOS, also run the command below. The package carries the Screeb iOS SDK, so CocoaPods fetches nothing else.
 
 ```bash
 cd ios && pod install

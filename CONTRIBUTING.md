@@ -76,6 +76,10 @@ The React Native `Podfile.lock` must not reference the local `sdk-ios` path: run
 `pod install` in `examples/example-reactnative/ios` without `SCREEB_USE_LOCAL_SDK` before
 committing it.
 
+Without `SCREEB_USE_LOCAL_SDK`, the React Native pod uses the released iOS SDK the npm
+package carries: run `npm run fetch-ios-sdk --workspace=@screeb/react-native` once (and after
+each iOS SDK bump) before `pod install`.
+
 ## Commit convention
 
 We use [Conventional Commits](https://www.conventionalcommits.org/):

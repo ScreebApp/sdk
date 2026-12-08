@@ -75,3 +75,4 @@ examples/example-reactnative/ios/Pods/
 docs/superpowers/
 .superpowers/
 .claude/settings.local.json
+packages/sdk-reactnative/native/ios/Screeb.xcframework/
