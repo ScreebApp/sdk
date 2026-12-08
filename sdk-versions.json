@@ -4,10 +4,10 @@
     "ios": "5.1.0"
   },
   "wrappers": {
-    "flutter": "5.0.0",
-    "kmp": "5.0.0",
-    "maui": "5.0.0",
-    "reactNative": "5.0.0",
+    "flutter": "5.1.0",
+    "kmp": "5.1.0",
+    "maui": "5.1.0",
+    "reactNative": "5.1.0",
     "svelte": "0.1.0"
   }
 }

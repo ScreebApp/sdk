@@ -23,7 +23,7 @@ class PluginScreebPlugin : FlutterPlugin, MethodCallHandler {
             ScreebEmbedViewFactory.VIEW_TYPE,
             ScreebEmbedViewFactory(flutterPluginBinding.binaryMessenger),
         )
-        Screeb.setSecondarySDK("flutter", "5.0.0")
+        Screeb.setSecondarySDK("flutter", "5.1.0")
     }
 
     override fun onMethodCall(@NonNull call: MethodCall, @NonNull result: Result) {
