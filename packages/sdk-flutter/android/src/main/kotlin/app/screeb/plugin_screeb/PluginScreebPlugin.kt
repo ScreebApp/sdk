@@ -33,7 +33,7 @@ class PluginScreebPlugin : FlutterPlugin, MethodCallHandler {
                 val initOptions = (arguments[3] as? Map<*, *>)?.toProperty()
                 val hooks = (arguments[4] as? Map<*, *>)?.toProperty()
                 val language: String? = arguments[5] as? String
-                val mapHooks = buildHooks(hooks) ?: hashMapOf()
+                val mapHooks = buildHooks(hooks)
 
                 Screeb.pluginInit(channelId, userId, properties, initOptions, mapHooks, language)
                 return result.success(true)

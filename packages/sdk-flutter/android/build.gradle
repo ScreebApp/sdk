@@ -22,6 +22,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    // The native Screeb object touches android.os.Looper when it loads.
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
 }
 
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile).configureEach {
@@ -30,4 +35,7 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile).configureEach
 
 dependencies {
     api "app.screeb.sdk:survey:5.0.0"
+
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "io.mockk:mockk:1.14.13"
 }
