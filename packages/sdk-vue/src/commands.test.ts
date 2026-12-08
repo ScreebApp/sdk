@@ -20,6 +20,7 @@ const COMMANDS: [string, unknown[]][] = [
   ["sessionReplayStart", []],
   ["sessionReplayStop", []],
   ["setAnonymousId", ["anonymous"]],
+  ["setColorScheme", ["dark"]],
   ["surveyClose", []],
   ["surveyStart", ["survey"]],
   [

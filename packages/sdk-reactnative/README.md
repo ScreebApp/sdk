@@ -78,6 +78,22 @@ import { ScreebEmbedView } from '@screeb/react-native';
 <ScreebEmbedView name="home" />
 ```
 
+### Dark mode
+
+Surveys and messages follow the app's appearance by default (`"auto"`). Force a scheme with the
+`colorScheme` init option (`"light"`, `"dark"` or `"auto"`) and change it at runtime with
+`setColorScheme`; `"auto"` follows the app again. A theme without dark values always renders light.
+Requires the native Screeb SDKs 5.0.0 or later.
+
+```ts
+import { initSdk, setColorScheme } from '@screeb/react-native';
+
+initSdk("<channel-id>", undefined, undefined, undefined, { colorScheme: "dark" });
+
+// Later, when the user switches theme
+setColorScheme("light");
+```
+
 For working examples, see:
 - [React Native CLI example](https://github.com/ScreebApp/sdk/tree/master/examples/example-reactnative)
 - [Expo example](https://github.com/ScreebApp/sdk/tree/master/examples/example-expo)
@@ -117,7 +133,7 @@ Re-run `prebuild` whenever native configuration changes. Use `npm run prebuild -
 
 ## Changelog
 
-[See here.](https://www.notion.so/screeb/ReactNative-SDK-30e8dc27fa7a4dea979084d83e5140c3)
+[See here.](https://developers.screeb.app/sdk-react-native/changelog)
 
 ## Support
 

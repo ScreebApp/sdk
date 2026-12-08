@@ -37,7 +37,7 @@ class PluginScreebPlugin : FlutterPlugin, MethodCallHandler {
                 val initOptions = (arguments[3] as? Map<*, *>)?.toProperty()
                 val hooks = (arguments[4] as? Map<*, *>)?.toProperty()
                 val language: String? = arguments[5] as? String
-                val mapHooks = buildHooks(hooks) ?: hashMapOf()
+                val mapHooks = buildHooks(hooks)
 
                 Screeb.pluginInit(channelId, userId, properties, initOptions, mapHooks, language)
                 return result.success(true)
@@ -151,6 +151,10 @@ class PluginScreebPlugin : FlutterPlugin, MethodCallHandler {
                 Screeb.setAnonymousId(arguments[0] as String)
                 result.success(true)
             }
+            CALL_SET_COLOR_SCHEME -> {
+                Screeb.setColorScheme(arguments[0] as String)
+                result.success(true)
+            }
             CALL_GET_IDENTITY -> {
                 Screeb.getIdentity { identity, error ->
                     if (error != null) {
@@ -241,6 +245,7 @@ class PluginScreebPlugin : FlutterPlugin, MethodCallHandler {
         const val CALL_SESSION_REPLAY_STOP = "sessionReplayStop"
         const val CALL_RESET_IDENTITY = "resetIdentity"
         const val CALL_SET_ANONYMOUS_ID = "setAnonymousId"
+        const val CALL_SET_COLOR_SCHEME = "setColorScheme"
         const val CALL_GET_IDENTITY = "getIdentity"
         const val CALL_DEBUG = "debug"
         const val CALL_DEBUG_TARGETING = "debugTargeting"

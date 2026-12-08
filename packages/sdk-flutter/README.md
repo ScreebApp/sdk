@@ -75,13 +75,27 @@ In-page surveys and embedded messages show in a slot inside your layout. Target 
 const ScreebEmbedView(name: 'home')
 ```
 
+### Dark mode
+
+Surveys and messages follow the app's appearance by default (`"auto"`). Force a scheme with the
+`colorScheme` key of `initOptions` (`"light"`, `"dark"` or `"auto"`) and change it at runtime with
+`setColorScheme`; `"auto"` follows the app again. A theme without dark values always renders light.
+Requires the native Screeb SDKs 5.0.0 or later.
+
+```dart
+PluginScreeb.initSdk("<channel-id>", initOptions: {"colorScheme": "dark"});
+
+// Later, when the user switches theme
+PluginScreeb.setColorScheme("light");
+```
+
 For a working example, see our [Screeb Flutter SDK example app](https://github.com/ScreebApp/sdk/tree/master/examples/example-flutter).
 
 For further information, see [our developer documentation](https://developers.screeb.app/sdk-flutter/install).
 
 ## Changelog
 
-[See here.](https://www.notion.so/screeb/Flutter-SDK-af72e1f601ac4785aa81bd13a61858c7)
+[See here.](https://developers.screeb.app/sdk-flutter/changelog)
 
 ## Support
 

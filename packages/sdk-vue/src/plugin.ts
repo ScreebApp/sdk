@@ -29,6 +29,7 @@ const COMMANDS = [
   "sessionReplayStart",
   "sessionReplayStop",
   "setAnonymousId",
+  "setColorScheme",
   "surveyClose",
   "surveyStart",
   "targetingDebug",
@@ -78,6 +79,7 @@ export const ScreebPlugin: Plugin = {
       hooks?: Screeb.HooksInit,
       language?: string,
       spaNavigationHandler?: Screeb.SpaNavigationHandler,
+      colorScheme?: Screeb.ScreebColorScheme,
     ) => {
       await ensureScreeb(
         "init",
@@ -90,6 +92,7 @@ export const ScreebPlugin: Plugin = {
               hooks,
               language,
               spaNavigationHandler,
+              colorScheme,
             );
             isInitialized = true;
           }
@@ -119,6 +122,7 @@ export const ScreebPlugin: Plugin = {
               reactiveConfig.hooks,
               reactiveConfig.language,
               reactiveConfig.spaNavigationHandler,
+              reactiveConfig.colorScheme,
             );
           } else {
             logger.warn(

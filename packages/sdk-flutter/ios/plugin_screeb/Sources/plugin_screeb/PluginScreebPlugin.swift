@@ -154,6 +154,13 @@ public class PluginScreebPlugin: NSObject, FlutterPlugin {
             } else {
                 result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
             }
+        case "setColorScheme":
+            if let scheme = args[0] as? String {
+                Screeb.setColorScheme(scheme)
+                result(true)
+            } else {
+                result(FlutterError(code: "-1", message: "iOS could not extract flutter arguments in method: \(call.method)", details: nil))
+            }
         case "getIdentity":
             // The SDK answers on a background queue; Flutter replies belong to the platform thread.
             Screeb.getIdentity { identity, error in
