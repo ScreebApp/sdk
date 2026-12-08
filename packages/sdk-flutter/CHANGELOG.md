@@ -2,6 +2,32 @@
 
 All notable changes to Screeb Flutter SDK (`sdk-flutter`).
 
+## v5.1.0 — 2026-12-08
+
+### 🚀 New features
+
+- **In-page surveys and messages:** new `ScreebEmbedView` widget places a survey or message slot directly inside your Flutter layout. Target it in Screeb with `#screeb-embed-<name>`. It takes the full width and sizes itself to the widget's height (0 when nothing shows), unless a parent forces a height (#33).
+- **Dark mode:** new `colorScheme` init option (`"light"`, `"dark"` or `"auto"`) and a `PluginScreeb.setColorScheme` method to change it at runtime. `"auto"` follows the app's appearance.
+
+### 🐛 Bug fixes
+
+- Fixed the SDK failing to start on Android when no hooks were provided, which previously meant no session, targeting or surveys.
+- On iOS, calls made with missing arguments now return an error instead of crashing.
+- On iOS, `getIdentity`, `debug` and `debugTargeting` now reply on the main thread, as Flutter expects.
+
+### ⚡ Improvements
+
+- Bundled native SDKs updated to iOS 5.1.0 and Android 5.1.0.
+
+### ⚠️ Breaking changes
+
+- The iOS SDK is now pulled in with Swift Package Manager only, since CocoaPods trunk no longer accepts new versions. Enable it once with `flutter config --enable-swift-package-manager` (Flutter 3.24 or later); CocoaPods-only iOS builds will fail with an explanatory message.
+
+### 📱 Native SDK versions
+
+- 🤖 Android SDK version 5.1.0: [Release Notes](https://developers.screeb.app/sdk-android/changelog)
+- 🍎 iOS SDK version 5.1.0: [Release Notes](https://developers.screeb.app/sdk-ios/changelog)
+
 ## v5.0.0 — 2026-11-25
 
 ### ⚡ Improvements
