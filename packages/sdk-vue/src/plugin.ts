@@ -26,6 +26,8 @@ const COMMANDS = [
   "identityReset",
   "messageClose",
   "messageStart",
+  "pause",
+  "resume",
   "sessionReplayStart",
   "sessionReplayStop",
   "setAnonymousId",

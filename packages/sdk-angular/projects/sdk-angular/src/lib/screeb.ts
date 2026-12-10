@@ -49,6 +49,35 @@ export class Screeb {
   }
 
   /**
+   * Suspends Screeb (hides what is on screen, stops targeting and session replay)
+   * until resume, without ending surveys in progress. Starting a survey or message fails meanwhile.
+   *
+   * @example
+   * ```ts
+   * this.screeb.pause();
+   * ```
+   */
+  public async pause() {
+    await this.ensureScreeb("pause");
+
+    return _Screeb.pause();
+  }
+
+  /**
+   * Resumes Screeb after pause: surveys hidden by the pause show again if their targeting still passes.
+   *
+   * @example
+   * ```ts
+   * this.screeb.resume();
+   * ```
+   */
+  public async resume() {
+    await this.ensureScreeb("resume");
+
+    return _Screeb.resume();
+  }
+
+  /**
    * Prints the actual state information of Screeb tag.
    *
    * @example

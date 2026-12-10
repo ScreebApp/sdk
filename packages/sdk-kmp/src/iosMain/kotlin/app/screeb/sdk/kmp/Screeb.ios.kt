@@ -61,6 +61,20 @@ actual object Screeb {
         }.orNullRethrowingCancellation()
     }
 
+    actual suspend fun pauseSdk(): Boolean? = withContext(Dispatchers.Main) {
+        runCatching {
+            NativeScreeb.pauseSdk()
+            true
+        }.orNullRethrowingCancellation()
+    }
+
+    actual suspend fun resumeSdk(): Boolean? = withContext(Dispatchers.Main) {
+        runCatching {
+            NativeScreeb.resumeSdk()
+            true
+        }.orNullRethrowingCancellation()
+    }
+
     actual suspend fun setIdentity(
         userId: String,
         properties: Map<String, Any>?,

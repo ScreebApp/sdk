@@ -13,9 +13,16 @@ class PluginScreeb {
   // Screeb's native session-replay mirror reads the widget tree through Flutter's accessibility
   // bridge. Flutter only builds that semantics tree when a screen reader is active, so we force it
   // on (and keep the handle alive) — otherwise the mirror sees an opaque surface and captures
-  // nothing. Cheap: semantics are only serialized to the native side, no UI change.
+  // nothing. The handle lives exactly while the SDK runs: the tree is rebuilt on every frame.
   static SemanticsHandle? _semanticsHandle;
-  static void _ensureSemanticsEnabled() {
+  static bool _initialized = false;
+  static bool _paused = false;
+  static void _syncSemantics() {
+    if (!_initialized || _paused) {
+      _semanticsHandle?.dispose();
+      _semanticsHandle = null;
+      return;
+    }
     try {
       WidgetsFlutterBinding.ensureInitialized();
       _semanticsHandle ??= SemanticsBinding.instance.ensureSemantics();
@@ -54,7 +61,8 @@ class PluginScreeb {
       Map<String, dynamic>? hooks,
       String? language}) {
     _channel.setMethodCallHandler(channelHandler);
-    _ensureSemanticsEnabled();
+    _initialized = true;
+    _syncSemantics();
 
     final mapHooksId = _buildHooksMap(hooks);
 
@@ -172,7 +180,29 @@ class PluginScreeb {
   ///Provide a way to stop the SDK
   ///
   ///Its the opposite of initSdk
-  static Future<bool?> closeSdk() => _channel.invokeMethod('closeSdk', []);
+  static Future<bool?> closeSdk() {
+    hooksRegistry.clear();
+    _initialized = false;
+    _paused = false;
+    _syncSemantics();
+    return _channel.invokeMethod('closeSdk', []);
+  }
+
+  /// Suspend the SDK (hide what is on screen, stop targeting and session replay) until
+  /// [resumeSdk], without ending surveys in progress. Starting a survey or message fails meanwhile.
+  static Future<bool?> pauseSdk() {
+    _paused = true;
+    _syncSemantics();
+    return _channel.invokeMethod('pauseSdk', []);
+  }
+
+  /// Resume the SDK after [pauseSdk]: surveys hidden by the pause show again if their targeting
+  /// still passes.
+  static Future<bool?> resumeSdk() {
+    _paused = false;
+    _syncSemantics();
+    return _channel.invokeMethod('resumeSdk', []);
+  }
 
   ///Provide a way to close the survey
   ///

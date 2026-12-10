@@ -70,6 +70,12 @@ public static partial class Screeb
         App.Screeb.Sdk.Screeb.Instance.CloseSdk();
     });
 
+    public static partial Task<bool?> PauseSdk()
+        => OnMain(() => App.Screeb.Sdk.Screeb.Instance.PauseSdk());
+
+    public static partial Task<bool?> ResumeSdk()
+        => OnMain(() => App.Screeb.Sdk.Screeb.Instance.ResumeSdk());
+
     public static partial Task<bool?> HandleDeepLink(string url)
         => OnMain(() => App.Screeb.Sdk.Screeb.Instance.HandleDeepLink(Android.Net.Uri.Parse(url)));
 

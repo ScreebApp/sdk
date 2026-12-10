@@ -42,6 +42,13 @@ export type ScreebConfig = {
 };
 
 export type CloseFunction = () => Promise<void>;
+/**
+ * Suspends Screeb (hides what is on screen, stops targeting and session replay)
+ * until resume, without ending surveys in progress. Starting a survey or message fails meanwhile.
+ */
+export type PauseFunction = () => Promise<unknown>;
+/** Resumes Screeb after pause: surveys hidden by the pause show again if their targeting still passes. */
+export type ResumeFunction = () => Promise<unknown>;
 export type DebugFunction = () => Promise<unknown>;
 
 export type EventTrackFunction = (
@@ -135,6 +142,8 @@ export type ScreebContextValues = {
   setColorScheme: SetColorSchemeFunction;
   init: InitFunction;
   load: LoadFunction;
+  pause: PauseFunction;
+  resume: ResumeFunction;
   surveyClose: SurveyCloseFunction;
   surveyStart: SurveyStartFunction;
   messageClose: MessageCloseFunction;
