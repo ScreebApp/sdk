@@ -127,6 +127,8 @@ builder.UseMauiApp<App>().UseScreeb();
 |---|---|
 | `InitSdk(channelId, ...)` | Initialize the SDK |
 | `CloseSdk()` | Stop the SDK |
+| `PauseSdk()` | Suspend the SDK without ending surveys in progress |
+| `ResumeSdk()` | Resume the SDK after `PauseSdk()` |
 | `SetIdentity(userId, properties)` | Identify the current user |
 | `SetProperties(properties)` | Update user properties |
 | `ResetIdentity()` | Reset user identity (e.g. on logout) |

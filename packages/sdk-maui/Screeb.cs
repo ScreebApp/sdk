@@ -37,6 +37,12 @@ public static partial class Screeb
     /// <returns>true if closure succeeded, false if it failed or SDK not initialized, null if unsupported.</returns>
     public static partial Task<bool?> CloseSdk();
 
+    /// <summary>Suspend the SDK (hide what is on screen, stop targeting and session replay) until ResumeSdk, without ending surveys in progress. Starting a survey or message fails meanwhile.</summary>
+    public static partial Task<bool?> PauseSdk();
+
+    /// <summary>Resume the SDK after PauseSdk: surveys hidden by the pause show again if their targeting still passes.</summary>
+    public static partial Task<bool?> ResumeSdk();
+
     /// <summary>Forward a Screeb deep link (screeb-&lt;channel-id&gt; scheme) to the SDK —
     /// editor, survey and message links open in-app. Call from your platform's
     /// open-URL entry point (iOS OpenUrl / Android OnNewIntent).</summary>

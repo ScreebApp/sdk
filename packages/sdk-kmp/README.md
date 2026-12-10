@@ -143,6 +143,8 @@ Android, pending).
 |---|---|
 | `initSdk(channelId, userId?, properties?, hooks?, initOptions?, language?)` | Initialize the SDK |
 | `closeSdk()` | Tear down SDK and clear hook registry |
+| `pauseSdk()` | Suspend the SDK without ending surveys in progress |
+| `resumeSdk()` | Resume the SDK after `pauseSdk()` |
 | `setIdentity(userId, properties?)` | Identify the current user |
 | `setProperties(properties?)` | Update visitor properties |
 | `resetIdentity()` | Reset to anonymous visitor |

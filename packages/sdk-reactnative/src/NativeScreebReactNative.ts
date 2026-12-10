@@ -67,6 +67,8 @@ export interface Spec extends TurboModule {
   setColorScheme(scheme: string): Promise<void>;
   getIdentity(): Promise<{ [key: string]: unknown } | null>;
   closeSdk(): Promise<void>;
+  pauseSdk(): Promise<void>;
+  resumeSdk(): Promise<void>;
   handleDeepLink(url: string): Promise<void>;
   closeSurvey(surveyId?: string): Promise<void>;
   closeMessage(messageId?: string): Promise<void>;

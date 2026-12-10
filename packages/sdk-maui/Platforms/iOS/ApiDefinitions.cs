@@ -33,6 +33,14 @@ interface Screeb
     void CloseSdk();
 
     [Static]
+    [Export("pauseSdk")]
+    void PauseSdk();
+
+    [Static]
+    [Export("resumeSdk")]
+    void ResumeSdk();
+
+    [Static]
     [Export("handleDeepLinkWithUrl:")]
     void HandleDeepLink([NullAllowed] NSUrl url);
 

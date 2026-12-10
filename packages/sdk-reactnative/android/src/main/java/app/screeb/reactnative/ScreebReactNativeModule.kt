@@ -208,6 +208,20 @@ class ScreebReactNativeModule(reactContext: ReactApplicationContext) :
     }
   }
 
+  override fun pauseSdk(promise: Promise) {
+    Handler(Looper.getMainLooper()).post {
+      Screeb.pauseSdk()
+      promise.resolve(null)
+    }
+  }
+
+  override fun resumeSdk(promise: Promise) {
+    Handler(Looper.getMainLooper()).post {
+      Screeb.resumeSdk()
+      promise.resolve(null)
+    }
+  }
+
   override fun handleDeepLink(url: String, promise: Promise) {
     Handler(Looper.getMainLooper()).post {
       Screeb.handleDeepLink(android.net.Uri.parse(url))
