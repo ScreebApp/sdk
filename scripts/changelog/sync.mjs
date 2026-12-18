@@ -19,9 +19,12 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-import { formatChangelogSection } from "./generate.mjs";
 import { assertNoSecrets } from "./secrets.mjs";
 import { resolvePackageByDir } from "./packages.mjs";
+
+export function formatChangelogSection({ version, date, body }) {
+  return `## v${version} — ${date}\n\n${body.trim()}\n`;
+}
 
 // Paths relative to this script (scripts/changelog/).
 const here = dirname(fileURLToPath(import.meta.url));
