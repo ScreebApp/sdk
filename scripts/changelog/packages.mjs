@@ -1,11 +1,11 @@
 // Single source of truth mapping each publishable package in this monorepo
-// to its git tag convention. Used by scripts/changelog/{generate,sync,
-// resolve-package}.mjs to resolve which package a tag/release belongs to.
+// to its git tag convention. Used by scripts/changelog/{sync,
+// resolve-package}.mjs to resolve which package a published release belongs to.
 //
-// The tag prefixes here must be kept in sync by hand with the `if:` gate in
-// .github/workflows/changelog-publish.yml and the `tags:` list in
-// .github/workflows/changelog-draft.yml — the same trade-off screeb's own
-// tag-changelog-publish.yml already accepts for its single package.
+// Draft release note generation (via Claude Code) lives in the private
+// ScreebApp/screeb monorepo (sdk-wrappers-release.yml & sdk-web-changelog-draft.yml).
+// The tag prefixes here must be kept in sync with the `if:` gate in
+// .github/workflows/changelog-publish.yml.
 
 const RAW_PACKAGES = [
   { dir: "sdk-browser", displayName: "Screeb Browser SDK", tagPrefix: "@screeb/sdk-browser@" },

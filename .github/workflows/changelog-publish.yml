@@ -1,7 +1,7 @@
 name: "Changelog: publish"
 
 # When a release for one of this repo's publishable packages is published
-# (after a human reviewed the draft from changelog-draft.yml), persist the
+# (after a human reviewed the draft opened from ScreebApp/screeb), persist the
 # final, reviewed notes into that package's packages/<dir>/CHANGELOG.md and
 # commit them straight to master (this repo's master branch has no
 # protection rule, so the default GITHUB_TOKEN is sufficient — no bot PAT).
