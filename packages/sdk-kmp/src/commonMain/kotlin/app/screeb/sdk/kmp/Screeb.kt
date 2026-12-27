@@ -18,6 +18,12 @@ expect object Screeb {
 
     suspend fun closeSdk(): Boolean?
 
+    /** Suspend the SDK (hide what is on screen, stop targeting and session replay) until resumeSdk, without ending surveys in progress. Starting a survey or message fails meanwhile. */
+    suspend fun pauseSdk(): Boolean?
+
+    /** Resume the SDK after pauseSdk: surveys hidden by the pause show again if their targeting still passes. */
+    suspend fun resumeSdk(): Boolean?
+
     suspend fun setIdentity(
         userId: String,
         properties: Map<String, Any>? = null,

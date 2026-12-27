@@ -2,6 +2,12 @@
 
 All notable changes to Screeb .NET MAUI SDK (`sdk-maui`).
 
+## Unreleased
+
+### 🚀 New features
+
+- New `PauseSdk()` and `ResumeSdk()` to suspend Screeb on sensitive screens (for example payment) without ending surveys in progress: what is on screen is hidden and comes back at the same step after resume if its targeting still matches. Starting a survey or message fails while paused.
+
 ## v5.1.0 — 2026-12-08
 
 ### 🚀 New features

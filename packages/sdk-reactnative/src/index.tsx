@@ -223,6 +223,16 @@ export function closeSdk() {
   return ScreebReactNative.closeSdk();
 }
 
+// Suspend the SDK (hide what is on screen, stop targeting and session replay) until resumeSdk, without ending surveys in progress. Starting a survey or message fails meanwhile.
+export function pauseSdk() {
+  return ScreebReactNative.pauseSdk();
+}
+
+// Resume the SDK after pauseSdk: surveys hidden by the pause show again if their targeting still passes.
+export function resumeSdk() {
+  return ScreebReactNative.resumeSdk();
+}
+
 // closeSurvey
 export function closeSurvey(surveyId?: string) {
   return ScreebReactNative.closeSurvey(surveyId);

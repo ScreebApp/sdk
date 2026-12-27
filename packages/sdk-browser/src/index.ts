@@ -206,6 +206,31 @@ export const isLoaded = () =>
 export const close = () => callScreebCommand("close");
 
 /**
+ * Suspends Screeb (hides what is on screen, stops targeting and session replay)
+ * until resume, without ending surveys in progress. Starting a survey or message fails meanwhile.
+ *
+ * @example
+ * ```ts
+ * import * as Screeb from "@screeb/sdk-browser";
+ *
+ * Screeb.pause();
+ * ```
+ */
+export const pause = () => callScreebCommand("pause");
+
+/**
+ * Resumes Screeb after pause: surveys hidden by the pause show again if their targeting still passes.
+ *
+ * @example
+ * ```ts
+ * import * as Screeb from "@screeb/sdk-browser";
+ *
+ * Screeb.resume();
+ * ```
+ */
+export const resume = () => callScreebCommand("resume");
+
+/**
  * Prints the actual state information of Screeb tag.
  *
  * @example

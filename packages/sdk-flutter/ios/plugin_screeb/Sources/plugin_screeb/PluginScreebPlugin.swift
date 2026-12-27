@@ -130,6 +130,12 @@ public class PluginScreebPlugin: NSObject, FlutterPlugin {
         case "closeSdk":
             Screeb.closeSdk()
             result(true)
+        case "pauseSdk":
+            Screeb.pauseSdk()
+            result(true)
+        case "resumeSdk":
+            Screeb.resumeSdk()
+            result(true)
         case "closeSurvey":
             let surveyId: String? = arg(0) as? String
             Screeb.closeSurvey(surveyId: surveyId)

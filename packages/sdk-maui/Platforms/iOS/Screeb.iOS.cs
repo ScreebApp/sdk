@@ -74,6 +74,12 @@ public static partial class Screeb
     public static partial Task<bool?> CloseSdk()
         => OnMain(() => { HooksRegistry.UnregisterAll(); NativeScreeb.CloseSdk(); });
 
+    public static partial Task<bool?> PauseSdk()
+        => OnMain(() => NativeScreeb.PauseSdk());
+
+    public static partial Task<bool?> ResumeSdk()
+        => OnMain(() => NativeScreeb.ResumeSdk());
+
     public static partial Task<bool?> HandleDeepLink(string url)
         => OnMain(() => NativeScreeb.HandleDeepLink(new NSUrl(url)));
 

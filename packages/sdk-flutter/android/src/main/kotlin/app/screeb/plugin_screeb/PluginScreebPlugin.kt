@@ -125,6 +125,14 @@ class PluginScreebPlugin : FlutterPlugin, MethodCallHandler {
                 Screeb.closeSdk()
                 result.success(true)
             }
+            CALL_PAUSE_SDK -> {
+                Screeb.pauseSdk()
+                result.success(true)
+            }
+            CALL_RESUME_SDK -> {
+                Screeb.resumeSdk()
+                result.success(true)
+            }
             CALL_CLOSE_SURVEY -> {
                 val surveyId: String? = arguments[0] as? String
                 Screeb.closeSurvey(surveyId = surveyId)
@@ -239,6 +247,8 @@ class PluginScreebPlugin : FlutterPlugin, MethodCallHandler {
         const val CALL_START_SURVEY = "startSurvey"
         const val CALL_START_MESSAGE = "startMessage"
         const val CALL_CLOSE_SDK = "closeSdk"
+        const val CALL_PAUSE_SDK = "pauseSdk"
+        const val CALL_RESUME_SDK = "resumeSdk"
         const val CALL_CLOSE_SURVEY = "closeSurvey"
         const val CALL_CLOSE_MESSAGE = "closeMessage"
         const val CALL_SESSION_REPLAY_START = "sessionReplayStart"

@@ -126,6 +126,20 @@ class ScreebReactNative: RCTEventEmitter {
     }
   }
 
+  @objc func pauseSdk(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock){
+    DispatchQueue.main.async {
+      Screeb.pauseSdk()
+      resolve(nil)
+    }
+  }
+
+  @objc func resumeSdk(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock){
+    DispatchQueue.main.async {
+      Screeb.resumeSdk()
+      resolve(nil)
+    }
+  }
+
   @objc func handleDeepLink(_ url: String, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock){
     DispatchQueue.main.async {
       Screeb.handleDeepLink(url: URL(string: url))
