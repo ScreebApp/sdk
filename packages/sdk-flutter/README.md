@@ -43,7 +43,7 @@ Then run:
 flutter pub get
 ```
 
-On iOS, `plugin_screeb` pulls the Screeb iOS SDK with Swift Package Manager (CocoaPods trunk takes no new versions). Turn it on once, with Flutter 3.24 or later:
+On iOS, `plugin_screeb` pulls the Screeb iOS SDK with Swift Package Manager (CocoaPods trunk takes no new versions). Turn it on once, with Flutter 3.41 or later:
 
 ```bash
 flutter config --enable-swift-package-manager
