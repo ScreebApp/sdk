@@ -25,6 +25,6 @@ Pod::Spec.new do |s|
     s.dependency 'Screeb'
   else
     # CocoaPods trunk takes no new versions: the iOS SDK ships with Swift Package Manager only.
-    raise 'plugin_screeb pulls the Screeb iOS SDK with Swift Package Manager: run `flutter config --enable-swift-package-manager` (Flutter 3.24 or later), then build again.'
+    raise 'plugin_screeb pulls the Screeb iOS SDK with Swift Package Manager: run `flutter config --enable-swift-package-manager` (Flutter 3.41 or later), then build again.'
   end
 end

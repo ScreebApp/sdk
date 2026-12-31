@@ -4,11 +4,11 @@ version: 5.1.0
 homepage: https://screeb.app
 repository: https://github.com/ScreebApp/sdk
 
-# Semantics(identifier:) needs Flutter 3.19 / Dart 3.3: older toolchains must
-# resolve an earlier package version instead of failing to compile this one.
+# Package.swift depends on FlutterFramework, which the Flutter tool only generates
+# since 3.41: older toolchains must resolve an earlier package version.
 environment:
   sdk: ">=3.3.0 <4.0.0"
-  flutter: ">=3.19.0"
+  flutter: ">=3.41.0"
 
 dependencies:
   flutter:
